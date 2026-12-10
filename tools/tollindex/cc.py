@@ -44,7 +44,7 @@ class CarbonCost:
         raise AssertionError("unreachable")
 
     def feed(self):
-        return parse(self._call("GET", "/v1/rates"))
+        return parse(self._call("GET", "/v1/rates/index.json"))
 
     def rate_file(self, file, sha256):
         """A dataset file by its feed path, checked against its SHA-256."""

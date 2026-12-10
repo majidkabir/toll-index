@@ -82,7 +82,10 @@ class Fake:
         day = date.fromisoformat(body["date"])
         usage = body["usage"]
         if body.get("truck"):
-            usage = dict(usage, vehicle=vehicle_of(body["truck"]))
+            v = vehicle_of(body["truck"])
+            if "load_kg" in (usage.get("vehicle") or {}):
+                v["load_kg"] = usage["vehicle"]["load_kg"]  # the cargo, not the truck (R2.3)
+            usage = dict(usage, vehicle=v)
         new, issues = redate(usage, day, self.feed)
         if self.block and self.block(body):
             issues = issues + [{"code": "no_dataset", "message": "test: tariff missing"}]
@@ -133,7 +136,7 @@ def serve(fake):
             self.wfile.write(b)
 
         def do_GET(self):
-            if self.path == "/v1/rates":
+            if self.path == "/v1/rates/index.json":
                 return self.reply(200, raw=fake.index_bytes)
             if self.path.startswith("/v1/rates/"):
                 return self.reply(200, raw=fake.file(self.path[len("/v1/rates/"):]))
