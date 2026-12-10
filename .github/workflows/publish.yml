@@ -1,0 +1,70 @@
+name: Publish
+# Every morning: publishes the months due (methodology § 8), as a commit and a release.
+# Push checks/publish-run to run it now; push checks/correct-run (a month, YYYY-MM) to correct one.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  push:
+    branches: [main]
+    paths: [checks/publish-run, checks/correct-run]
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pins
+        id: pins
+        run: |
+          python3 -c 'import json; p=json.load(open("pins.json")); print("carbon_cost=%s" % (p["carbon_cost"] or "")); print("orct=%s" % p["orct"])' >> "$GITHUB_OUTPUT"
+      - name: Waiting for carbon-cost
+        if: steps.pins.outputs.carbon_cost == ''
+        run: echo "::notice::pins.json names no carbon-cost release with the usage endpoints yet; nothing to do"
+      - name: ORCT and carbon-cost
+        if: steps.pins.outputs.carbon_cost != ''
+        run: |
+          git clone --quiet https://github.com/majidkabir/orct .orct
+          git -C .orct checkout --quiet "${{ steps.pins.outputs.orct }}"
+          docker run -d --name cc -p 8090:8090 "ghcr.io/majidkabir/carbon-cost:${{ steps.pins.outputs.carbon_cost }}"
+          for i in $(seq 60); do curl -fsS localhost:8090/healthz >/dev/null 2>&1 && exit 0; sleep 2; done
+          docker logs cc; exit 1
+      - name: Price
+        if: steps.pins.outputs.carbon_cost != ''
+        env:
+          ORCT_DIR: ${{ github.workspace }}/.orct
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = push ] && git cat-file -e "$before^{commit}" 2>/dev/null \
+             && git diff --name-only "$before" HEAD | grep -qx checks/correct-run; then
+            python3 tools/publish.py --correct "$(head -n1 checks/correct-run | tr -d '[:space:]')"
+          else
+            python3 tools/publish.py
+          fi
+      - name: Forward prices, checks, commit, release
+        if: steps.pins.outputs.carbon_cost != ''
+        env:
+          ORCT_DIR: ${{ github.workspace }}/.orct
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f .release-tag ] || { echo "::notice::nothing published"; exit 0; }
+          tag="$(cat .release-tag)"
+          python3 tools/forward.py
+          python3 tools/check.py --base HEAD
+          git config user.name "toll-index publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A series evidence changes.md
+          git commit -qm "Publish $tag"
+          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          python3 tools/release.py --tag "$tag"
+          notes="$(python3 -c 'import re; t=open("changes.md").read(); print("## " + re.split(r"(?m)^## ", t)[1].strip())')"
+          gh release create "$tag" dist/toll-index.tar.gz dist/SHA256SUMS --title "Toll index $tag" --notes "$notes"
+          echo "::notice::published $tag"

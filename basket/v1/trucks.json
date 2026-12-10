@@ -1,0 +1,44 @@
+{
+ "basket": "v1",
+ "route_truck": "artic40-c1",
+ "trucks": [
+  {
+   "id": "artic40-c1",
+   "name": "40 t articulated, 5 axles, Euro VI, CO2 class 1",
+   "cargo_kg": 20000,
+   "truck": {
+    "max_mass_kg": 40000,
+    "axles": 5,
+    "motor_axles": 2,
+    "euro": 6,
+    "co2_class": 1,
+    "length_m": 16.5
+   }
+  },
+  {
+   "id": "artic40-c5",
+   "name": "40 t articulated, 5 axles, zero-emission (CO2 class 5)",
+   "cargo_kg": 20000,
+   "truck": {
+    "max_mass_kg": 40000,
+    "axles": 5,
+    "motor_axles": 2,
+    "euro": 6,
+    "co2_class": 5,
+    "length_m": 16.5
+   }
+  },
+  {
+   "id": "rigid18-c1",
+   "name": "18 t rigid, 2 axles, Euro VI, CO2 class 1",
+   "cargo_kg": 8000,
+   "truck": {
+    "max_mass_kg": 18000,
+    "axles": 2,
+    "euro": 6,
+    "co2_class": 1,
+    "length_m": 9.5
+   }
+  }
+ ]
+}

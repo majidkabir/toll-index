@@ -72,8 +72,11 @@ steps: export the usage of a trip once, and price that stored usage on any later
    (empty = list prices, no operator discounts).
 4. **Quantities** are left out unless `include_quantities` is true.
 5. **No routing.** It never calls Sootcase, so it works with no `SOOTCASE_URL`.
-6. **EUR.** Each amount also in EUR at the ECB reference rate of `date`, or of the last ECB day
-   before it (`rate_date`). If that rate isn't known, it is an error, never a guess.
+6. **Rates.** For every currency of the totals other than EUR, the ECB euro reference rate as the
+   ECB publishes it (units of the currency per EUR, e.g. DKK `7.4604`) of `date`, or of the last ECB
+   day before it (`rate_date`). If that rate isn't known, it is an error, never a
+   guess. carbon-cost doesn't convert amounts: the toll index converts each currency's total
+   itself (rounding the total, not each line, so a EUR trip stays exactly its legal total).
 7. **Deterministic.** The same input and the same carbon-cost release give byte-identical output.
 
 Answer:
@@ -86,19 +89,18 @@ Answer:
   "datasets": [{"id": "…", "version": null, "file": "…", "sha256": "…"}],
   "statement": { "orct_statement": "0.3", "...": "..." },
   "lines": [{"kind": "road_toll", "country": "DE", "region": "", "dataset": "…", "charge": "…",
-             "component": "infrastructure", "currency": "EUR", "amount": "12.34",
-             "eur": "12.34", "eur_rate": "1", "rate_date": "2027-01-05"}],
-  "totals": [{"currency": "EUR", "amount": "…"}],
-  "eur_total": "…",
-  "eur_by_component": {"infrastructure": "…", "air": "…", "noise": "…", "air_noise": "…", "co2": "…", "toll": "…"},
+             "component": "infrastructure", "currency": "EUR", "amount": "46.5775"}],
+  "totals": [{"currency": "EUR", "amount": "104.57"}],
+  "rates": [{"currency": "DKK", "per_eur": "7.4604", "rate_date": "2027-01-05"}],
   "complete": true,
   "issues": []
 }
 ```
 
-`component` uses the same mapping as `componentOf` (`toll` for unsplit tolls). Amounts are
-decimal strings as ORCT writes them. `eur` is the amount × rate, rounded half-even to the cent
-per line, and `eur_total` is the sum of the `eur` of the lines.
+`lines` are the statement's lines, one for one, with `amount` exactly as the statement gives it
+(not rounded), `kind`/`country`/`region` from the event behind the line (a rule or rounding line
+takes its charge's), and `component` by the mapping of `componentOf` (`toll` for unsplit tolls).
+`totals` are the statement's totals.
 
 ## R3 Tests
 

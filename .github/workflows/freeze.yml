@@ -1,0 +1,55 @@
+name: Freeze
+# Push checks/freeze-run to freeze lanes (methodology § 4). Its lines: date=YYYY-MM-DD (a first
+# Tuesday), lanes=all or id,id, regimes=yes|no. Routing goes through sootcase.org: needs the
+# repository secret SOOTCASE_API_KEY.
+on:
+  push:
+    branches: [main]
+    paths: [checks/freeze-run]
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pins and secret
+        id: pins
+        env:
+          KEY: ${{ secrets.SOOTCASE_API_KEY }}
+        run: |
+          python3 -c 'import json; p=json.load(open("pins.json")); print("carbon_cost=%s" % (p["carbon_cost"] or "")); print("orct=%s" % p["orct"])' >> "$GITHUB_OUTPUT"
+          [ -n "$KEY" ] || { echo "::error::add the repository secret SOOTCASE_API_KEY (an API key of a sootcase.org account)"; exit 1; }
+      - name: ORCT and carbon-cost
+        if: steps.pins.outputs.carbon_cost != ''
+        env:
+          SOOTCASE_API_KEY: ${{ secrets.SOOTCASE_API_KEY }}
+        run: |
+          git clone --quiet https://github.com/majidkabir/orct .orct
+          git -C .orct checkout --quiet "${{ steps.pins.outputs.orct }}"
+          docker run -d --name cc -p 8090:8090 -e SOOTCASE_URL=https://sootcase.org -e SOOTCASE_API_KEY \
+            "ghcr.io/majidkabir/carbon-cost:${{ steps.pins.outputs.carbon_cost }}"
+          for i in $(seq 60); do curl -fsS localhost:8090/healthz >/dev/null 2>&1 && exit 0; sleep 2; done
+          docker logs cc; exit 1
+      - name: Freeze
+        if: steps.pins.outputs.carbon_cost != ''
+        env:
+          ORCT_DIR: ${{ github.workspace }}/.orct
+        run: |
+          get() { sed -n "s/^$1=//p" checks/freeze-run | head -n1 | tr -d '[:space:]'; }
+          args="--date $(get date) --lanes $(get lanes)"
+          [ "$(get regimes)" = yes ] && args="$args --regimes"
+          python3 tools/freeze.py $args
+          git config user.name "toll-index publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A usages
+          git diff --cached --quiet && { echo "::notice::no new usage files"; exit 0; }
+          git commit -qm "Freeze lanes: $(get date) $(get lanes)"
+          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          echo "::notice::frozen $(git show --stat --format= HEAD | tail -n1)"

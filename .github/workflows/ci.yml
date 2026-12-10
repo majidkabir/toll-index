@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ORCT at the pinned commit
+        run: |
+          git clone --quiet https://github.com/majidkabir/orct .orct
+          git -C .orct checkout --quiet "$(python3 -c 'import json; print(json.load(open("pins.json"))["orct"])')"
+      - name: Lint
+        run: pip install --quiet pyflakes && python3 -m pyflakes tools tests
+      - name: Tests
+        env:
+          ORCT_DIR: ${{ github.workspace }}/.orct
+        run: python3 -W ignore -m unittest -v tests.test_tollindex
+      - name: Published data (append-only, sums, evidence)
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then base="origin/${{ github.base_ref }}"; else base="${{ github.event.before }}"; fi
+          if git cat-file -e "$base^{commit}" 2>/dev/null; then python3 tools/check.py --base "$base"; else python3 tools/check.py; fi
