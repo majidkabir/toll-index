@@ -28,7 +28,7 @@ clauses), not numbers.
 | `series/forward.csv` | Announced tariffs priced on their start dates (not index values) |
 | `evidence/YYYY-MM/<lane>/<truck>.json` | carbon-cost's priced answer for that row |
 | `evidence/datasets/<sha256>.orct.json` | Every tariff dataset used, by its SHA-256 |
-| `usages/v1/<lane>.json` | The frozen usages |
+| `usages/v1/<lane>/<date>.json` | The frozen usages of a lane, each used from its date on (see methodology) |
 
 ## `series/index.csv`
 
@@ -41,14 +41,15 @@ UTF-8, comma-separated, header row, `.` decimals, one row per (`basket`, `month`
 | `valuation_date` | The day priced: the first Tuesday of the month |
 | `lane` | Lane id, or `BASKET` for the sum of all lanes |
 | `truck` | Truck id |
-| `eur_total` | All charges in EUR at the ECB rate of the valuation date |
-| `eur_infrastructure`, `eur_air`, `eur_noise`, `eur_air_noise`, `eur_co2`, `eur_toll` | Its parts (`toll` = tolls the law doesn't split) |
-| `eur_total_base_fx` | `eur_total` with every currency at the base month's ECB rates |
+| `eur_total` | All charges in EUR: each currency's total (as the tariffs round it) ÷ the ECB euro rate of the valuation date (units per euro), rounded to the cent, added up |
+| `eur_infrastructure`, `eur_air`, `eur_noise`, `eur_air_noise`, `eur_co2`, `eur_toll` | Its parts (`toll` = tolls the law doesn't split), each rounded to the cent |
+| `eur_rounding` | `eur_total` minus the rounded parts (a cent or two: totals are rounded per currency, parts on their own) |
+| `eur_total_base_fx` | `eur_total` with every currency at the base month's ECB rates (`evidence/2026-01/base_fx.json`) |
 | `index_total` | `eur_total` ÷ base month's `eur_total` × 100, 2 decimals |
 | `index_excl_co2` | (`eur_total` − `eur_co2`) ÷ the same in the base month × 100 |
 | `index_base_fx` | `eur_total_base_fx` ÷ base month's `eur_total` × 100 |
-| `status` | `provisional` (first 10 days after publication) or `final` |
 | `published` | Date first published |
+| `final_from` | First day the value is final: `published` + 10 days. Before it, a correction can still follow |
 | `correction_of` | Empty, or the tag this row corrects |
 | `carbon_cost` | carbon-cost release that priced it |
 | `datasets` | SHA-256 of the datasets used, `;`-separated |
@@ -67,7 +68,6 @@ and readers take the newest row per key.
   "base_month": "2026-01",
   "latest_month": "2027-01",
   "valuation_date": "2027-01-05",
-  "status": "provisional",
   "final_from": "2027-01-16",
   "carbon_cost": "v0.131.0",
   "lanes": [{"id": "padborg-hamburg", "name": "Padborg – Hamburg", "countries": ["DK", "DE"]}],
