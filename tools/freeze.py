@@ -136,6 +136,8 @@ def main():
             try:
                 pricer.price(frozen2, vd, rt["truck"])
             except Blocked as e:
+                # Not kept: a later run derives it again once the tariffs allow.
+                os.remove(path("usages", BASKET, lane["id"], vd.isoformat() + ".json"))
                 failed.append((lane["id"], ["%s: derived usage still blocked: %s" % (m, e)]))
                 continue
             print("%s: new usage from %s (%s)" % (lane["id"], vd, why))
