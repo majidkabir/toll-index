@@ -1,6 +1,4 @@
 date=2026-12-01
 lanes=all
 regimes=yes
-# run 3: a regime re-route sends the stored path without the ferry option
-# run 4: 2026-12-10T23:35:03Z, failures shown as annotations
-# run 5: 2026-12-10T23:37:55Z, back-month data gaps are gaps
+# run 4: carbon-cost v0.129.1 (SI complete off the Karavanke tunnel); Freeze keeps what passed

@@ -31,7 +31,7 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
 ## Open items (2026-12-10)
 
 1. Done 2026-12-11: carbon-cost v0.129.0 has `/v1/carbon-cost/usage`, `/usage/price` and the feed
-   at `/v1/rates/index.json`; pinned in pins.json.
+   at `/v1/rates/index.json`; v0.129.1 (SI coverage by section) pinned in pins.json.
 2. He must add the repository secret `SOOTCASE_API_KEY` (an API key of a sootcase.org account) for Freeze.
 3. Freeze: push `checks/freeze-run` with `date=<latest first Tuesday>`, `lanes=all`, `regimes=yes`;
    review every lane's route (countries, no ferries) before the first publication.
