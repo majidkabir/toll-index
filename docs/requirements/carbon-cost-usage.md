@@ -53,8 +53,9 @@ steps: export the usage of a trip once, and price that stored usage on any later
    its file path under `tariffs/data` (the same path `/v1/rates/<file>` serves) and the SHA-256
    of that file's bytes.
 4. `outside_usage` lists every charge of the trip that carbon-cost prices without an ORCT dataset
-   (`ferry_ets`, `ferry_uk_ets`, `ets2`, the CO2 price in fuel bought on other days with
-   `fuel_purchases`), with its country where known and the reason. Empty list when there is none.
+   (`ferry_ets`, `ferry_uk_ets`, `ets2`: lines of `/v1/carbon-cost` not from an ORCT dataset), with
+   its country where known and the reason. Empty list when there is none. (The CO2 price inside
+   the diesel price with `fuel_purchases` is part of the fuel's cost, not a charge line: not here.)
 5. `statement` is `orct.Calculate(datasets, usage)` for this usage on the trip's own date.
    `complete` is `/v1/carbon-cost`'s for the trip (a missing table, an untimed congestion tax).
 6. `path` is the route the usage came from (the one priced; the request's own `path` when given).

@@ -50,6 +50,15 @@ class Dates(unittest.TestCase):
         self.assertEqual(months("2025-11", "2026-02"), ["2025-11", "2025-12", "2026-01", "2026-02"])
 
 
+class Numbers(unittest.TestCase):
+    def test_km_as_carbon_cost_writes_it(self):
+        from tollindex.cc import _number, parse
+        b = b'{"km": 58.571000000000005, "o": {"x": 0.3333333333333333}, "n": 12.5}'
+        self.assertEqual(json.dumps(parse(b), default=_number).encode(), b)
+        with self.assertRaises(ValueError):
+            _number(Decimal("0.10000000000000000001"))
+
+
 class Redate(unittest.TestCase):
     def test_version_and_dst(self):
         feed = orct_feed()
