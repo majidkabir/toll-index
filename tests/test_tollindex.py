@@ -228,6 +228,17 @@ class Flow(unittest.TestCase):
         basket = next(x for x in rel["latest"] if x["lane"] == "BASKET" and x["truck"] == "artic40-c1")
         self.assertTrue(basket["change_1m"] != "")
 
+    def test_regime_from_the_stored_route(self):
+        """A month the frozen usage can't price gets a usage of its own from the stored route
+        (a path, so no ferry option: carbon-cost refuses both)."""
+        cc = "--carbon-cost=" + self.url
+        once = []
+        self.fake.block = lambda body: body["date"] == "2024-01-02" and not once and not once.append(1)
+        code, out = run(self.root, "tools/freeze.py", "--date", "2026-12-01", "--lanes", "dk-de", "--regimes", cc)
+        self.assertEqual(code, 0, out)
+        self.assertIn("dk-de: new usage from 2024-01-02", out)
+        self.assertTrue(os.path.exists(os.path.join(self.root, "usages", "v1", "dk-de", "2024-01-02.json")))
+
     def test_late_lane(self):
         """A lane blocked on the day is published later in the month; BASKET only then."""
         cc = "--carbon-cost=" + self.url

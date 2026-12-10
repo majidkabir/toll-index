@@ -1,4 +1,4 @@
 date=2026-12-01
 lanes=all
 regimes=yes
-# run 2: basel-chiasso ends in Balerna (the centre of Chiasso is reached through Italy)
+# run 3: a regime re-route sends the stored path without the ferry option
