@@ -69,10 +69,12 @@ class CarbonCost:
 
 
 def _number(o):
-    """Writes a Decimal as a JSON number. float() of a decimal with at most 15 significant
-    digits prints back the same number, so nothing is lost; more digits are refused."""
+    """Writes a Decimal as a JSON number. A float writes back its shortest form (repr), so a
+    decimal that is a float's shortest form (any up to 15 digits, and carbon-cost's km such as
+    58.571000000000005) reads back the same; any other is refused, never rounded."""
     if isinstance(o, Decimal):
-        if len(o.as_tuple().digits) > 15:
-            raise ValueError("number with more than 15 digits: %s" % o)
-        return float(o)
+        f = float(o)
+        if Decimal(repr(f)) != o:
+            raise ValueError("number not exactly a JSON float: %s" % o)
+        return f
     raise TypeError("not JSON: %r" % (o,))
