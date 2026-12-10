@@ -276,9 +276,9 @@
     "lon": 7.5886
    },
    "to": {
-    "name": "Chiasso",
-    "lat": 45.8323,
-    "lon": 9.0312
+    "name": "Balerna (CHBLA), Chiasso's freight terminal",
+    "lat": 45.85,
+    "lon": 9.0
    },
    "expected_countries": [
     "CH"
