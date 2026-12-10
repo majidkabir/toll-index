@@ -41,8 +41,8 @@ UTF-8, comma-separated, header row, `.` decimals, one row per (`basket`, `month`
 | `valuation_date` | The day priced: the first Tuesday of the month |
 | `lane` | Lane id, or `BASKET` for the sum of all lanes |
 | `truck` | Truck id |
-| `eur_total` | All charges in EUR at the ECB rate of the valuation date |
-| `eur_infrastructure`, `eur_air`, `eur_noise`, `eur_air_noise`, `eur_co2`, `eur_toll` | Its parts (`toll` = tolls the law doesn't split) |
+| `eur_total` | All charges in EUR at carbon-cost's rate for the valuation date (the ECB's, DKK at the ERM II central rate) |
+| `eur_infrastructure`, `eur_air`, `eur_noise`, `eur_air_noise`, `eur_co2`, `eur_toll` | Its parts by each line's ORCT `orct_component` (`infrastructure`, `air_pollution`, `noise`, `air_pollution_noise`, `co2` and `carbon_price`; `toll` = everything else, the tolls the law doesn't split), so they sum to `eur_total` |
 | `eur_total_base_fx` | `eur_total` with every currency at the base month's ECB rates |
 | `index_total` | `eur_total` ÷ base month's `eur_total` × 100, 2 decimals |
 | `index_excl_co2` | (`eur_total` − `eur_co2`) ÷ the same in the base month × 100 |
