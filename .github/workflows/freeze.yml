@@ -45,11 +45,19 @@ jobs:
           get() { sed -n "s/^$1=//p" checks/freeze-run | head -n1 | tr -d '[:space:]'; }
           args="--date $(get date) --lanes $(get lanes)"
           [ "$(get regimes)" = yes ] && args="$args --regimes"
+          set +e
           python3 tools/freeze.py $args
+          rc=$?
+          set -e
           git config user.name "toll-index publisher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A usages
-          git diff --cached --quiet && { echo "::notice::no new usage files"; exit 0; }
-          git commit -qm "Freeze lanes: $(get date) $(get lanes)"
-          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
-          echo "::notice::frozen $(git show --stat --format= HEAD | tail -n1)"
+          # The lanes that succeeded are kept even when others failed.
+          if git diff --cached --quiet; then
+            echo "::notice::no new usage files"
+          else
+            git commit -qm "Freeze lanes: $(get date) $(get lanes)"
+            for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+            echo "::notice::frozen $(git show --stat --format= HEAD | tail -n1): $(git show --name-only --format= HEAD | cut -d/ -f3 | sort -u | tr '\n' ' ')"
+          fi
+          exit $rc

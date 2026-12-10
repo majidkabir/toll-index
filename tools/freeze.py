@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tollindex.cc import CarbonCost  # noqa: E402
 from tollindex.common import (BASKET, FIRST_MONTH, PRICED_KINDS, first_tuesday, lanes, load, month_of,  # noqa: E402
                               months, path)
-from tollindex.pricing import Blocked, Pricer  # noqa: E402
+from tollindex.pricing import Blocked, CheckFailed, Pricer  # noqa: E402
 from tollindex.usages import select_usage  # noqa: E402
 
 QUANTITY_KINDS = {"fuel_co2"}
@@ -101,18 +101,19 @@ def main():
     client = CarbonCost(a.carbon_cost)
     failed = []
     for lane in chosen:
-        raw, ans = client.usage(request(lane, day))
+        try:
+            raw, ans = client.usage(request(lane, day))
+        except (RuntimeError, OSError) as e:
+            failed.append((lane["id"], ["export on %s: %s" % (day, e)]))
+            continue
         problems = check_export(lane, ans)
         if problems:
             failed.append((lane["id"], problems))
             continue
         print("%s: %s" % (lane["id"], "saved" if save(lane["id"], day, raw) else "kept the existing file"))
-    if failed:
-        for lid, p in failed:
-            print("FAILED %s: %s" % (lid, "; ".join(p)))
-        return 1
     if not a.regimes:
-        return 0
+        return report(failed)
+    bad = {lid for lid, _ in failed}
     pricer = Pricer(client)
     rt = route_truck()
     for m in months(FIRST_MONTH, month_of(day)):
@@ -120,27 +121,50 @@ def main():
         if vd >= day:
             break
         for lane in chosen:
+            if lane["id"] in bad:
+                continue
             f, frozen = select_usage(lane["id"], vd)
             try:
                 pricer.price(frozen, vd, rt["truck"])
                 continue
             except Blocked as e:
                 why = str(e)
-            raw, ans = client.usage(request(lane, vd, route=frozen["path"]))
+            except (CheckFailed, RuntimeError, OSError) as e:
+                failed.append((lane["id"], ["%s: %s: %s" % (m, type(e).__name__, e)]))
+                bad.add(lane["id"])
+                continue
+            try:
+                raw, ans = client.usage(request(lane, vd, route=frozen["path"]))
+            except (RuntimeError, OSError) as e:
+                failed.append((lane["id"], ["%s: %s; deriving a usage: %s" % (m, why, e)]))
+                bad.add(lane["id"])
+                continue
             problems = check_export(lane, ans)
             if problems:
                 failed.append((lane["id"], ["%s: %s; derived usage: %s" % (m, why, "; ".join(problems))]))
+                bad.add(lane["id"])
                 continue
-            save(lane["id"], vd, raw)
+            new = save(lane["id"], vd, raw)
             _, frozen2 = select_usage(lane["id"], vd)
             try:
                 pricer.price(frozen2, vd, rt["truck"])
-            except Blocked as e:
-                failed.append((lane["id"], ["%s: derived usage still blocked: %s" % (m, e)]))
+            except (Blocked, CheckFailed, RuntimeError, OSError) as e:
+                if new:  # a derived usage that can't be priced isn't kept
+                    os.remove(path("usages", BASKET, lane["id"], vd.isoformat() + ".json"))
+                failed.append((lane["id"], ["%s: derived usage: %s: %s" % (m, type(e).__name__, e)]))
+                bad.add(lane["id"])
                 continue
             print("%s: new usage from %s (%s)" % (lane["id"], vd, why))
-    for lid, p in failed:
-        print("FAILED %s: %s" % (lid, "; ".join(p)))
+    return report(failed)
+
+
+def report(failed):
+    """Prints failures as GitHub annotations (a step shows at most 10), and the rest plainly."""
+    for i, (lid, p) in enumerate(failed):
+        text = "FAILED %s: %s" % (lid, "; ".join(p))
+        print(("::error::" if i < 9 else "") + text.replace("\n", " ")[:1500])
+    if len(failed) > 9:
+        print("::error::%d lanes failed in all; the rest are in the log" % len(failed))
     return 1 if failed else 0
 
 
