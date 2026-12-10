@@ -240,13 +240,20 @@ class Flow(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(self.root, "usages", "v1", "dk-de", "2024-01-02.json")))
 
     def test_regime_still_blocked_not_kept(self):
-        """A month's own usage that still can't be priced isn't kept; the others are."""
+        """A month before the base month that can't be priced is a gap: its usage isn't kept, the
+        freeze goes on and passes. From the base month on it is a failure."""
         cc = "--carbon-cost=" + self.url
         self.fake.block = lambda body: body["date"] == "2024-01-02"
         code, out = run(self.root, "tools/freeze.py", "--date", "2026-12-01", "--lanes", "dk-de", "--regimes", cc)
-        self.assertNotEqual(code, 0, out)
+        self.assertEqual(code, 0, out)
+        self.assertIn("::warning::GAP dk-de: 2024-01 to 2024-01", out)
         self.assertIn("derived usage still blocked", out)
         lane = os.path.join(self.root, "usages", "v1", "dk-de")
+        self.assertEqual(sorted(os.listdir(lane)), ["2026-12-01.json"])
+        self.fake.block = lambda body: body["date"] == "2026-02-03"
+        code, out = run(self.root, "tools/freeze.py", "--date", "2026-12-01", "--lanes", "dk-de", "--regimes", cc)
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("::error::FAILED dk-de: 2026-02", out)
         self.assertEqual(sorted(os.listdir(lane)), ["2026-12-01.json"])
 
     def test_late_lane(self):

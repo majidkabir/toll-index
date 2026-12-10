@@ -100,6 +100,8 @@ the index is left empty and only amounts are published.
 
 The months from January 2024 to the first publication were calculated at launch with the
 same rules and published then; they are marked in `changes.md`.
+Where the tariff data can't price a lane in a month before the base month (a tariff not yet in
+the data), that lane and `BASKET` stay empty for that month; `changes.md` lists them.
 
 ## 8. Publication
 

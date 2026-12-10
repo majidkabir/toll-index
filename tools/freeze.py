@@ -20,7 +20,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from tollindex.cc import CarbonCost  # noqa: E402
-from tollindex.common import (BASKET, FIRST_MONTH, PRICED_KINDS, first_tuesday, lanes, load, month_of,  # noqa: E402
+from tollindex.common import (BASE_MONTH, BASKET, FIRST_MONTH, PRICED_KINDS, first_tuesday, lanes, load, month_of,  # noqa: E402
                               months, path)
 from tollindex.pricing import Blocked, CheckFailed, Pricer  # noqa: E402
 from tollindex.usages import select_usage  # noqa: E402
@@ -114,6 +114,16 @@ def main():
     if not a.regimes:
         return report(failed)
     bad = {lid for lid, _ in failed}
+    gaps = {}  # lane -> [(month, reason)]: months before the base month the data can't price
+
+    def blocked(lane_id, m, reason):
+        """A month that can't be priced: a gap before the base month, a failure from it on."""
+        if m < BASE_MONTH:
+            gaps.setdefault(lane_id, []).append((m, reason))
+        else:
+            failed.append((lane_id, ["%s: %s" % (m, reason)]))
+            bad.add(lane_id)
+
     pricer = Pricer(client)
     rt = route_truck()
     for m in months(FIRST_MONTH, month_of(day)):
@@ -141,21 +151,26 @@ def main():
                 continue
             problems = check_export(lane, ans)
             if problems:
-                failed.append((lane["id"], ["%s: %s; derived usage: %s" % (m, why, "; ".join(problems))]))
-                bad.add(lane["id"])
+                blocked(lane["id"], m, "%s; derived usage: %s" % (why, "; ".join(problems)))
                 continue
-            save(lane["id"], vd, raw)
+            new = save(lane["id"], vd, raw)
             _, frozen2 = select_usage(lane["id"], vd)
             try:
                 pricer.price(frozen2, vd, rt["truck"])
             except (Blocked, CheckFailed, RuntimeError, OSError) as e:
                 # Not kept: a later run derives it again once the tariffs allow.
-                os.remove(path("usages", BASKET, lane["id"], vd.isoformat() + ".json"))
-                kind = "still blocked" if isinstance(e, Blocked) else type(e).__name__
-                failed.append((lane["id"], ["%s: derived usage %s: %s" % (m, kind, e)]))
-                bad.add(lane["id"])
+                if new:
+                    os.remove(path("usages", BASKET, lane["id"], vd.isoformat() + ".json"))
+                if isinstance(e, Blocked):
+                    blocked(lane["id"], m, "derived usage still blocked: %s" % e)
+                else:
+                    failed.append((lane["id"], ["%s: derived usage %s: %s" % (m, type(e).__name__, e)]))
+                    bad.add(lane["id"])
                 continue
             print("%s: new usage from %s (%s)" % (lane["id"], vd, why))
+    for lane_id, ms in sorted(gaps.items()):
+        print("::warning::GAP %s: %s to %s (%d months) can't be priced, so they won't be published: %s"
+              % (lane_id, ms[0][0], ms[-1][0], len(ms), ms[0][1][:600]))
     return report(failed)
 
 
