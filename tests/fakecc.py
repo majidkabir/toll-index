@@ -145,6 +145,9 @@ def serve(fake):
         def do_POST(self):
             body = parse(self.rfile.read(int(self.headers["Content-Length"])))
             if self.path == "/v1/carbon-cost/usage":
+                if "ferry" in body and ("path" in body or "country_km" in body):
+                    # As carbon-cost answers it.
+                    return self.reply(400, {"error": "ferry: not with path or country_km, which give the route"})
                 return self.reply(200, fake.usage(body))
             if self.path == "/v1/carbon-cost/usage/price":
                 return self.reply(200, fake.price(body))

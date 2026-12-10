@@ -39,7 +39,9 @@ def request(lane, day, route=None):
     req = {"from": lane["from"], "to": lane["to"], "date": day.isoformat(), "time": basket["departure_time"],
            "driver_rest": basket["driver_rest"], "cargo_kg": t["cargo_kg"], "truck": t["truck"], "ferry": "avoid"}
     if route is not None:
+        # The stored route decides; carbon-cost refuses ferry with a path.
         req["path"] = route
+        del req["ferry"]
     return req
 
 
