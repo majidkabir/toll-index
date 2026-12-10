@@ -239,6 +239,16 @@ class Flow(unittest.TestCase):
         self.assertIn("dk-de: new usage from 2024-01-02", out)
         self.assertTrue(os.path.exists(os.path.join(self.root, "usages", "v1", "dk-de", "2024-01-02.json")))
 
+    def test_regime_still_blocked_not_kept(self):
+        """A month's own usage that still can't be priced isn't kept; the others are."""
+        cc = "--carbon-cost=" + self.url
+        self.fake.block = lambda body: body["date"] == "2024-01-02"
+        code, out = run(self.root, "tools/freeze.py", "--date", "2026-12-01", "--lanes", "dk-de", "--regimes", cc)
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("derived usage still blocked", out)
+        lane = os.path.join(self.root, "usages", "v1", "dk-de")
+        self.assertEqual(sorted(os.listdir(lane)), ["2026-12-01.json"])
+
     def test_late_lane(self):
         """A lane blocked on the day is published later in the month; BASKET only then."""
         cc = "--carbon-cost=" + self.url
