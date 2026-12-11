@@ -66,7 +66,13 @@ before the earliest file use the earliest file.
 ## 5. Valuation
 
 - Valuation date: the **first Tuesday of the month**. Departure 10:00 at the origin.
-- Tariffs: the datasets of carbon-cost (ORCT 0.3) in force on each charge's local date.
+- Tariffs: the datasets of carbon-cost (ORCT 0.3) in force on each charge's local date, from the
+  carbon-cost release named in `pins.json`. Each morning a newer carbon-cost release is tried and
+  used only if it reproduces the last three published months (§ 9, check 6); if it doesn't, an
+  issue in this repository says why and the old release stays.
+- A tariff change that carbon-cost doesn't have yet on the valuation date can't be seen by the
+  index. If it is found within the 10 days a value is provisional, the value is corrected (§ 8);
+  after that, `changes.md` describes it and the value stays.
 - Calculation: ORCT 0.3 clause 8, by carbon-cost, checked by ORCT's reference calculator (§ 9).
 - A tariff that starts after the valuation date counts from the next month.
 
@@ -83,6 +89,26 @@ The parts (infrastructure, air, noise, CO2, …) are converted and rounded each 
 
 `eur_total_base_fx` converts every month at the base month's rates instead, so it shows tariff
 changes only, without exchange-rate moves.
+
+### The CO2 part
+
+`eur_co2` holds the CO2 part only where the tariff data gives it as a part of its own. In the
+data of basket v1 that is:
+
+| Country | CO2 part separate |
+| --- | --- |
+| Austria, Germany, Hungary | all months |
+| Denmark | from January 2025 (km toll) |
+| Slovakia | from July 2025 |
+| Netherlands | from July 2026 (km toll) |
+| Belgium, Czechia, Poland, Slovenia, Switzerland | no: the toll is one amount (`eur_toll`) |
+
+So `index_excl_co2` leaves out the CO2 parts in this table and nothing else. Where a country's
+rate depends on the CO2 class but its tariff is published as one amount (for example Flanders
+since 1 July 2026), the CO2-related part stays in `index_excl_co2`. A contract that wants to
+leave CO2 out on a lane through such a country should use `index_total` and say so, or pick a lane
+without it. If the data later gives a separate CO2 part for such a country, that is announced in
+`changes.md` before its first month.
 
 ## 7. Index values
 
@@ -128,7 +154,10 @@ Every publication runs these, and fails on any difference:
 2. Independent re-dating: the tool here moves each usage to the valuation date and picks the
    datasets in force by itself; carbon-cost's re-dated usage must be the same.
 3. Every dataset used is stored by its SHA-256 in `evidence/datasets/`, and every row's priced
-   answer in `evidence/`, so anyone can repeat the calculation.
+   answer in `evidence/`, so anyone can repeat the calculation without carbon-cost and offline:
+   in an unpacked release, with the tools of this repository at the release's tag and ORCT at
+   the commit in `release.json`, run `ORCT_DIR=<orct> TOLL_INDEX_ROOT=<release> python3
+   tools/verify.py --all` and `python3 tools/check.py`.
 4. Parts add up to totals, `BASKET` to the sum of its lanes, indices to their formulas.
 5. Append-only: no published row changes.
 6. A new carbon-cost version is only used after it reproduces the last three published months

@@ -1,0 +1,3 @@
+Text only, same rows as 2026-12:
+- methodology: which countries' CO2 part is separate (index_excl_co2), how new carbon-cost releases are tried and pinned, how to recompute a release offline (tools/verify.py)
+- series/index.json added (it was listed in the release format but missing)

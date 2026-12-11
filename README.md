@@ -4,7 +4,7 @@ What a truck pays in legal road charges on 16 fixed European lanes, priced every
 tariffs in force that day. Lanes, routes, trucks and rules stay fixed, so only a change in a law or
 a public tariff moves it. Meant as a neutral reference for toll clauses in freight contracts.
 
-**Status:** being set up. No month is published yet.
+**Status:** published monthly since December 2026 (first release `2026-12`: January 2024 to December 2026, base January 2026 = 100).
 
 - How it works: [methodology.md](methodology.md)
 - What changed each month: [changes.md](changes.md)
@@ -20,6 +20,8 @@ a public tariff moves it. Meant as a neutral reference for toll clauses in freig
 | Each month: re-date the usages, price them, check, publish | `tools/publish.py`, workflow Publish (daily) |
 | Announced tariffs on their start dates | `tools/forward.py` → `series/forward.csv` |
 | Append-only and sum checks | `tools/check.py`, workflow CI |
+| Recompute a release offline, without carbon-cost | `tools/verify.py` (ORCT's reference calculator only) |
+| Try each new carbon-cost release, pin it if it reproduces | workflow Pin bump (daily, or push `checks/pin-run`) |
 | New carbon-cost release must reproduce the last 3 months | `tools/check_pin.py`, workflow Pin check |
 | Release assets | `tools/release.py` |
 

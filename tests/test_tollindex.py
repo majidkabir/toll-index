@@ -208,6 +208,10 @@ class Flow(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(open(os.path.join(self.root, ".release-tag")).read().strip(), "2027-01.1")
         self.commit("correction")
+        # Anyone can recompute every row, corrections too, offline with the reference calculator.
+        code, out = run(self.root, "tools/verify.py", "--all")
+        self.assertEqual(code, 0, out)
+        self.assertIn("0 problems", out)
         # Outside the window it is refused.
         code, out = run(self.root, "tools/publish.py", "--correct", "2027-01", "--today", "2027-01-16", cc)
         self.assertNotEqual(code, 0)
@@ -224,6 +228,7 @@ class Flow(unittest.TestCase):
             names = t.getnames()
         self.assertEqual(rel["latest_month"], "2027-01")
         self.assertIn("toll-index/series/index.csv", names)
+        self.assertIn("toll-index/series/index.json", names)
         self.assertIn("toll-index/methodology.md", names)
         basket = next(x for x in rel["latest"] if x["lane"] == "BASKET" and x["truck"] == "artic40-c1")
         self.assertTrue(basket["change_1m"] != "")

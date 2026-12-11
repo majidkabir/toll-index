@@ -1,0 +1,31 @@
+name: Site release
+# A release that only changes text (methodology, clauses, changes.md notes): tag site-N, same
+# rows as the last release (docs/release-format.md). Push checks/site-run to make one.
+on:
+  push:
+    branches: [main]
+    paths: [checks/site-run]
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checks and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/check.py
+          n=$(( $(gh release list --limit 1000 --json tagName --jq '[.[] | select(.tagName | startswith("site-"))] | length') + 1 ))
+          tag="site-$n"
+          python3 tools/release.py --tag "$tag"
+          gh release create "$tag" dist/toll-index.tar.gz dist/SHA256SUMS --title "Toll index $tag (text only)" \
+            --notes "$(head -n 20 checks/site-run)"
+          echo "::notice::published $tag"

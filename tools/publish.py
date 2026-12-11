@@ -169,6 +169,24 @@ def save_evidence(run, month, keys=()):
                 f.write(b)
 
 
+def describe_dataset(run, dataset_id):
+    """One line on a new tariff dataset: its scheme, start, legal basis and first source, from the
+    dataset itself, so a reader sees what changed without opening it."""
+    try:
+        doc = run.pricer.feed.doc(dataset_id)
+    except Exception:  # an older dataset no longer in the feed: the id says enough
+        return "`%s`" % dataset_id
+    ds = doc["dataset"]
+    text = "`%s`: %s, from %s" % (dataset_id, ds["scheme"].get("name") or ds["scheme"]["id"], ds["valid_from"])
+    method = " ".join((ds.get("method") or "").split())
+    if method:
+        text += ". " + (method if len(method) <= 300 else method[:297].rsplit(" ", 1)[0] + " …")
+    src = (doc.get("sources") or [{}])[0]
+    if src.get("url"):
+        text += " Source: [%s](%s)" % (src.get("title") or src["url"], src["url"])
+    return text
+
+
 def changes_entry(month, run, prev_ds, rows):
     day = first_tuesday(month)
     lines = ["## %s (valuation date %s)" % (month, day.isoformat()), ""]
@@ -179,6 +197,8 @@ def changes_entry(month, run, prev_ds, rows):
     new = sorted(now - prev_ds)
     if new and prev_ds:
         lines.append("- Tariffs new since the month before: " + ", ".join("`%s`" % d for d in new) + ".")
+        for d in new:
+            lines.append("  - " + describe_dataset(run, d))
     elif not prev_ds:
         lines.append("- First month of the series.")
     else:

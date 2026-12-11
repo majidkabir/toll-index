@@ -23,10 +23,11 @@ clauses), not numbers.
 | `changes.md` | What changed each month and why, newest first |
 | `clauses/en.md`, `clauses/da.md`, `clauses/de.md` | Clause templates (not translated by machine) |
 | `basket/v1/lanes.json`, `basket/v1/trucks.json` | The basket |
-| `series/index.csv`, `series/index.json` | One row per basket, month, lane, truck (below) |
+| `series/index.csv`, `series/index.json` | One row per basket, month, lane, truck (below); the JSON has the same rows as objects, every value a string as in the CSV |
 | `series/by_country.csv` | Amounts per country of every row |
 | `series/forward.csv` | Announced tariffs priced on their start dates (not index values) |
 | `evidence/YYYY-MM/<lane>/<truck>.json` | carbon-cost's priced answer for that row |
+| `evidence/corrections/<tag>/<lane>/<truck>.json` | The priced answer behind a correction row, under the correction's tag (`YYYY-MM.N`) |
 | `evidence/datasets/<sha256>.orct.json` | Every tariff dataset used, by its SHA-256 |
 | `usages/v1/<lane>/<date>.json` | The frozen usages of a lane, each used from its date on (see methodology) |
 
