@@ -1,0 +1,286 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2025-03-04",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "object": "roads",
+        "time": "2025-03-04T10:00:00+01:00",
+        "km": 93.9175921141736
+      },
+      {
+        "dataset": "carbon-cost/pl/2025-01-01",
+        "object": "road:motorway",
+        "time": "2025-03-04T11:23:00+01:00",
+        "km": 0.06745724741587701
+      },
+      {
+        "dataset": "carbon-cost/pl-a2/2024-09-11",
+        "object": "st1:Rzepin",
+        "time": "2025-03-04T11:39:00+01:00",
+        "role": "entry"
+      },
+      {
+        "dataset": "carbon-cost/pl-a2/2024-09-11",
+        "object": "st1:Poznań Luboń",
+        "time": "2025-03-04T13:38:00+01:00",
+        "role": "exit"
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/de/2024-07-01",
+      "version": null,
+      "file": "de/de-2024-07-01.orct.json",
+      "sha256": "534aad811f70f9cdd771efdf67455f73125b89b9365c5fc737d7adbeefe3fe2a"
+    },
+    {
+      "id": "carbon-cost/pl-a2/2024-09-11",
+      "version": null,
+      "file": "pl/pl-a2-2024-09-11.orct.json",
+      "sha256": "b923e06ac3e875a387caaa8bde895438bb5a9bb2f0250257886475a3a589b81d"
+    },
+    {
+      "id": "carbon-cost/pl/2025-01-01",
+      "version": null,
+      "file": "pl/pl-2025-01-01.orct.json",
+      "sha256": "b18bd947bda79d6249bcac99a7ad48062f1ecb258609de8fe9fddd9bf880c227"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "93.9175921141736",
+        "unit": "km",
+        "rate": "0.155",
+        "amount": "14.557226777696908",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "air",
+        "component": "air_pollution",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "93.9175921141736",
+        "unit": "km",
+        "rate": "0.023",
+        "amount": "2.1601046186259928",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "noise",
+        "component": "noise",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "93.9175921141736",
+        "unit": "km",
+        "rate": "0.012",
+        "amount": "1.1270111053700832",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "roads"
+        ],
+        "row": 23,
+        "quantity": "93.9175921141736",
+        "unit": "km",
+        "rate": "0.158",
+        "amount": "14.8389795540394288",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/pl/2025-01-01",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "road:motorway"
+        ],
+        "row": 7,
+        "quantity": "0.06745724741587701",
+        "unit": "km",
+        "rate": "0.4",
+        "amount": "0.026982898966350804",
+        "currency": "PLN",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/pl-a2/2024-09-11",
+        "charge": "system1",
+        "component": "unspecified",
+        "objects": [
+          "st1:Rzepin",
+          "st1:Poznań Luboń"
+        ],
+        "row": 662,
+        "quantity": "1",
+        "unit": "trip",
+        "rate": "124",
+        "amount": "124",
+        "currency": "PLN",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "EUR",
+        "amount": "32.68"
+      },
+      {
+        "currency": "PLN",
+        "amount": "124.03"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "14.557226777696908"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "air",
+      "component": "air",
+      "currency": "EUR",
+      "amount": "2.1601046186259928"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "noise",
+      "component": "noise",
+      "currency": "EUR",
+      "amount": "1.1270111053700832"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "EUR",
+      "amount": "14.8389795540394288"
+    },
+    {
+      "kind": "road_toll",
+      "country": "PL",
+      "region": "",
+      "dataset": "carbon-cost/pl/2025-01-01",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "PLN",
+      "amount": "0.026982898966350804"
+    },
+    {
+      "kind": "road_toll",
+      "country": "PL",
+      "region": "",
+      "dataset": "carbon-cost/pl-a2/2024-09-11",
+      "charge": "system1",
+      "component": "toll",
+      "currency": "PLN",
+      "amount": "124"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "EUR",
+      "amount": "32.68"
+    },
+    {
+      "currency": "PLN",
+      "amount": "124.03"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "PLN",
+      "per_eur": "4.1593",
+      "rate_date": "2025-03-04"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

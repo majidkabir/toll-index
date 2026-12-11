@@ -1,0 +1,221 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2026-04-07",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "object": "roads",
+        "time": "2026-04-07T11:46:00+02:00",
+        "km": 64.53313629181902
+      },
+      {
+        "dataset": "carbon-cost/nl/2025-03-25",
+        "object": "roads",
+        "time": "2026-04-07T10:00:00+02:00",
+        "km": 133.6364
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/de/2024-07-01",
+      "version": null,
+      "file": "de/de-2024-07-01.orct.json",
+      "sha256": "534aad811f70f9cdd771efdf67455f73125b89b9365c5fc737d7adbeefe3fe2a"
+    },
+    {
+      "id": "carbon-cost/nl/2025-03-25",
+      "version": null,
+      "file": "nl/nl-2025-03-25.orct.json",
+      "sha256": "b09a3ff1dab4eb2dcaae070276f5327cca5e1d509fad1bfbd92c7ca9dc7f254f"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "64.53313629181902",
+        "unit": "km",
+        "rate": "0.155",
+        "amount": "10.0026361252319481",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "air",
+        "component": "air_pollution",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "64.53313629181902",
+        "unit": "km",
+        "rate": "0.023",
+        "amount": "1.48426213471183746",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "noise",
+        "component": "noise",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "64.53313629181902",
+        "unit": "km",
+        "rate": "0.012",
+        "amount": "0.77439763550182824",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "roads"
+        ],
+        "row": 23,
+        "quantity": "64.53313629181902",
+        "unit": "km",
+        "rate": "0.158",
+        "amount": "10.19623553410740516",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/nl/2025-03-25",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "roads"
+        ],
+        "row": 21,
+        "quantity": "1",
+        "unit": "product",
+        "rate": "13",
+        "amount": "13",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "EUR",
+        "amount": "35.46"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "10.0026361252319481"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "air",
+      "component": "air",
+      "currency": "EUR",
+      "amount": "1.48426213471183746"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "noise",
+      "component": "noise",
+      "currency": "EUR",
+      "amount": "0.77439763550182824"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "EUR",
+      "amount": "10.19623553410740516"
+    },
+    {
+      "kind": "road_toll",
+      "country": "NL",
+      "region": "",
+      "dataset": "carbon-cost/nl/2025-03-25",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "13"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "EUR",
+      "amount": "35.46"
+    }
+  ],
+  "rates": [],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

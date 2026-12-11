@@ -1,0 +1,130 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2026-12-01",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 2,
+      "train_length_m": 9.5,
+      "train_mass_kg": 18000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/be-vlg/2026-07-01",
+        "object": "roads",
+        "time": "2026-12-01T10:00:00+01:00",
+        "km": 103.8176
+      },
+      {
+        "dataset": "carbon-cost/be-wal/2026-07-01",
+        "object": "roads",
+        "time": "2026-12-01T11:21:00+01:00",
+        "km": 17.0807
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/be-vlg/2026-07-01",
+      "version": null,
+      "file": "be/be-vlg-2026-07-01.orct.json",
+      "sha256": "73dca8fab71dded1515b0ec1647402a7431809d5d36f4b825920aa3d23160a09"
+    },
+    {
+      "id": "carbon-cost/be-wal/2026-07-01",
+      "version": null,
+      "file": "be/be-wal-2026-07-01.orct.json",
+      "sha256": "c60aa82320ae9ebd49579abbfc05db9c0cb567ccbfb86b73be78ec2054c01266"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/be-vlg/2026-07-01",
+        "charge": "km_charge",
+        "component": "unspecified",
+        "objects": [
+          "roads"
+        ],
+        "row": 16,
+        "quantity": "103.8176",
+        "unit": "km",
+        "rate": "0.233",
+        "amount": "24.1895008",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/be-wal/2026-07-01",
+        "charge": "km_charge",
+        "component": "unspecified",
+        "objects": [
+          "roads"
+        ],
+        "row": 10,
+        "quantity": "17.0807",
+        "unit": "km",
+        "rate": "0.172",
+        "amount": "2.9378804",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "EUR",
+        "amount": "27.13"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "BE",
+      "region": "BE-VLG",
+      "dataset": "carbon-cost/be-vlg/2026-07-01",
+      "charge": "km_charge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "24.1895008"
+    },
+    {
+      "kind": "road_toll",
+      "country": "BE",
+      "region": "BE-WAL",
+      "dataset": "carbon-cost/be-wal/2026-07-01",
+      "charge": "km_charge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "2.9378804"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "EUR",
+      "amount": "27.13"
+    }
+  ],
+  "rates": [],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

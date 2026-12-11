@@ -1,0 +1,58 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2025-03-04",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 5,
+      "energy": "electric",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/ch/2025-01-01",
+        "object": "roads",
+        "time": "2025-03-04T12:14:00+01:00",
+        "km": 59.1948
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "object": "roads",
+        "time": "2025-03-04T10:00:00+01:00",
+        "km": 159.15380616165197
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/ch/2025-01-01",
+      "version": null,
+      "file": "ch/ch-2025-01-01.orct.json",
+      "sha256": "1bcecf573c534a0ec6766fd3cd7e0b1dd5c0a5a4e5e798bba89b911fc416a9c4"
+    },
+    {
+      "id": "carbon-cost/de/2024-07-01",
+      "version": null,
+      "file": "de/de-2024-07-01.orct.json",
+      "sha256": "534aad811f70f9cdd771efdf67455f73125b89b9365c5fc737d7adbeefe3fe2a"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [],
+    "totals": [],
+    "issues": []
+  },
+  "lines": [],
+  "totals": [],
+  "rates": [],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

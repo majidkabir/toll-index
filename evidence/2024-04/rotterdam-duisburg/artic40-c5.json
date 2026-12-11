@@ -1,0 +1,100 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2024-04-02",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 5,
+      "energy": "electric",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/de/2023-12-01",
+        "object": "roads",
+        "time": "2024-04-02T11:46:00+02:00",
+        "km": 64.53313629181902
+      },
+      {
+        "dataset": "carbon-cost/nl/2024-01-01",
+        "object": "roads",
+        "time": "2024-04-02T10:00:00+02:00",
+        "km": 133.6364
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/de/2023-12-01",
+      "version": null,
+      "file": "de/de-2023-12-01.orct.json",
+      "sha256": "303ea6b6ef199c8bd9062f9899170b50c4af1f281b31c13794242905f91ab1ee"
+    },
+    {
+      "id": "carbon-cost/nl/2024-01-01",
+      "version": null,
+      "file": "nl/nl-2024-01-01.orct.json",
+      "sha256": "25459f78af531b0282d8b35807d2a9d1cdf86db83c23af6de7c0ba6ef8a5cea7"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/nl/2024-01-01",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "roads"
+        ],
+        "row": 0,
+        "quantity": "1",
+        "unit": "product",
+        "rate": "12",
+        "amount": "12",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "EUR",
+        "amount": "12.00"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "NL",
+      "region": "",
+      "dataset": "carbon-cost/nl/2024-01-01",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "12"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "EUR",
+      "amount": "12.00"
+    }
+  ],
+  "rates": [],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

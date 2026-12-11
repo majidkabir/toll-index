@@ -1,0 +1,158 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2025-07-01",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 5,
+      "energy": "electric",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "object": "roads",
+        "time": "2025-07-01T10:00:00+02:00",
+        "km": 93.9175921141736
+      },
+      {
+        "dataset": "carbon-cost/pl/2025-01-01",
+        "object": "road:motorway",
+        "time": "2025-07-01T11:23:00+02:00",
+        "km": 0.06745724741587701
+      },
+      {
+        "dataset": "carbon-cost/pl-a2/2025-03-11",
+        "object": "st1:Rzepin",
+        "time": "2025-07-01T11:39:00+02:00",
+        "role": "entry"
+      },
+      {
+        "dataset": "carbon-cost/pl-a2/2025-03-11",
+        "object": "st1:Poznań Luboń",
+        "time": "2025-07-01T13:38:00+02:00",
+        "role": "exit"
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/de/2024-07-01",
+      "version": null,
+      "file": "de/de-2024-07-01.orct.json",
+      "sha256": "534aad811f70f9cdd771efdf67455f73125b89b9365c5fc737d7adbeefe3fe2a"
+    },
+    {
+      "id": "carbon-cost/pl-a2/2025-03-11",
+      "version": null,
+      "file": "pl/pl-a2-2025-03-11.orct.json",
+      "sha256": "b9977f0c9b402f0c323efd764fbc8c87119ac6027c9412a284aaf42979d737d3"
+    },
+    {
+      "id": "carbon-cost/pl/2025-01-01",
+      "version": null,
+      "file": "pl/pl-2025-01-01.orct.json",
+      "sha256": "b18bd947bda79d6249bcac99a7ad48062f1ecb258609de8fe9fddd9bf880c227"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/pl/2025-01-01",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "road:motorway"
+        ],
+        "row": 7,
+        "quantity": "0.06745724741587701",
+        "unit": "km",
+        "rate": "0.4",
+        "amount": "0.026982898966350804",
+        "currency": "PLN",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/pl-a2/2025-03-11",
+        "charge": "system1",
+        "component": "unspecified",
+        "objects": [
+          "st1:Rzepin",
+          "st1:Poznań Luboń"
+        ],
+        "row": 662,
+        "quantity": "1",
+        "unit": "trip",
+        "rate": "132",
+        "amount": "132",
+        "currency": "PLN",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "PLN",
+        "amount": "132.03"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "PL",
+      "region": "",
+      "dataset": "carbon-cost/pl/2025-01-01",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "PLN",
+      "amount": "0.026982898966350804"
+    },
+    {
+      "kind": "road_toll",
+      "country": "PL",
+      "region": "",
+      "dataset": "carbon-cost/pl-a2/2025-03-11",
+      "charge": "system1",
+      "component": "toll",
+      "currency": "PLN",
+      "amount": "132"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "PLN",
+      "amount": "132.03"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "PLN",
+      "per_eur": "4.2443",
+      "rate_date": "2025-07-01"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

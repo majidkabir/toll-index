@@ -1,0 +1,144 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2024-01-02",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 2,
+      "train_length_m": 9.5,
+      "train_mass_kg": 18000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/cz/2021-01-01",
+        "object": "road:motorway",
+        "time": "2024-01-02T10:00:00+01:00",
+        "km": 250.32528390719887
+      },
+      {
+        "dataset": "carbon-cost/sk/2020-07-01",
+        "object": "road:motorway",
+        "time": "2024-01-02T13:22:00+01:00",
+        "km": 60.64800288065592
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/cz/2021-01-01",
+      "version": null,
+      "file": "cz/cz-2021-01-01.orct.json",
+      "sha256": "b8b62dbc75780ca797be20ac2e5fd7f64bc08eff79718d7884d99408e05c12e9"
+    },
+    {
+      "id": "carbon-cost/sk/2020-07-01",
+      "version": null,
+      "file": "sk/sk-2020-07-01.orct.json",
+      "sha256": "41898d72ed9c20098a1e1912cffd48c1c34c3ef9d9fda168cff9232d75bba68a"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/cz/2021-01-01",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "road:motorway"
+        ],
+        "row": 32,
+        "quantity": "250.32528390719887",
+        "unit": "km",
+        "rate": "2.404",
+        "amount": "601.78198251290608348",
+        "currency": "CZK",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/sk/2020-07-01",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "road:motorway"
+        ],
+        "row": 5,
+        "quantity": "60.64800288065592",
+        "unit": "km",
+        "rate": "0.181",
+        "amount": "10.97728852139872152",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "CZK",
+        "amount": "601.78"
+      },
+      {
+        "currency": "EUR",
+        "amount": "10.98"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "CZ",
+      "region": "",
+      "dataset": "carbon-cost/cz/2021-01-01",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "CZK",
+      "amount": "601.78198251290608348"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SK",
+      "region": "",
+      "dataset": "carbon-cost/sk/2020-07-01",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "10.97728852139872152"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "CZK",
+      "amount": "601.78"
+    },
+    {
+      "currency": "EUR",
+      "amount": "10.98"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "CZK",
+      "per_eur": "24.687",
+      "rate_date": "2024-01-02"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

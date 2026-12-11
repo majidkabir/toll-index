@@ -1,0 +1,94 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2026-08-04",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 2,
+      "train_length_m": 9.5,
+      "train_mass_kg": 18000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/pl/2026-02-01",
+        "object": "road:motorway",
+        "time": "2026-08-04T10:00:00+02:00",
+        "km": 289.36548377089895
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/pl/2026-02-01",
+      "version": null,
+      "file": "pl/pl-2026-02-01.orct.json",
+      "sha256": "4df881ea199ca96bf7bcb55af62766904948fe442fee22f6d87b0c566e7c2cea"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/pl/2026-02-01",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "road:motorway"
+        ],
+        "row": 7,
+        "quantity": "289.36548377089895",
+        "unit": "km",
+        "rate": "0.56",
+        "amount": "162.044670911703412",
+        "currency": "PLN",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "PLN",
+        "amount": "162.04"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "PL",
+      "region": "",
+      "dataset": "carbon-cost/pl/2026-02-01",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "PLN",
+      "amount": "162.044670911703412"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "PLN",
+      "amount": "162.04"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "PLN",
+      "per_eur": "4.3063",
+      "rate_date": "2026-08-04"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

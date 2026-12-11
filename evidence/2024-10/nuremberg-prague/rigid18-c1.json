@@ -1,0 +1,235 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2024-10-01",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 2,
+      "train_length_m": 9.5,
+      "train_mass_kg": 18000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/cz/2024-03-25",
+        "object": "road:motorway",
+        "time": "2024-10-01T11:44:00+02:00",
+        "km": 151.49971999373872
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "object": "roads",
+        "time": "2024-10-01T10:00:00+02:00",
+        "km": 124.8986834657666
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/cz/2024-03-25",
+      "version": null,
+      "file": "cz/cz-2024-03-25.orct.json",
+      "sha256": "0eb067a0aa9d74a4a13e7c32145564e87a7ac414a39cf7290cad02377dea7762"
+    },
+    {
+      "id": "carbon-cost/de/2024-07-01",
+      "version": null,
+      "file": "de/de-2024-07-01.orct.json",
+      "sha256": "534aad811f70f9cdd771efdf67455f73125b89b9365c5fc737d7adbeefe3fe2a"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/cz/2024-03-25",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "road:motorway"
+        ],
+        "row": 64,
+        "quantity": "151.49971999373872",
+        "unit": "km",
+        "rate": "2.6673",
+        "amount": "404.095203139299287856",
+        "currency": "CZK",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "roads"
+        ],
+        "row": 2,
+        "quantity": "124.8986834657666",
+        "unit": "km",
+        "rate": "0.107",
+        "amount": "13.3641591308370262",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "air",
+        "component": "air_pollution",
+        "objects": [
+          "roads"
+        ],
+        "row": 2,
+        "quantity": "124.8986834657666",
+        "unit": "km",
+        "rate": "0.015",
+        "amount": "1.873480251986499",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "noise",
+        "component": "noise",
+        "objects": [
+          "roads"
+        ],
+        "row": 2,
+        "quantity": "124.8986834657666",
+        "unit": "km",
+        "rate": "0.016",
+        "amount": "1.9983789354522656",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "roads"
+        ],
+        "row": 20,
+        "quantity": "124.8986834657666",
+        "unit": "km",
+        "rate": "0.1",
+        "amount": "12.48986834657666",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "CZK",
+        "amount": "404.10"
+      },
+      {
+        "currency": "EUR",
+        "amount": "29.73"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "CZ",
+      "region": "",
+      "dataset": "carbon-cost/cz/2024-03-25",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "CZK",
+      "amount": "404.095203139299287856"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "13.3641591308370262"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "air",
+      "component": "air",
+      "currency": "EUR",
+      "amount": "1.873480251986499"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "noise",
+      "component": "noise",
+      "currency": "EUR",
+      "amount": "1.9983789354522656"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "EUR",
+      "amount": "12.48986834657666"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "CZK",
+      "amount": "404.10"
+    },
+    {
+      "currency": "EUR",
+      "amount": "29.73"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "CZK",
+      "per_eur": "25.272",
+      "rate_date": "2024-10-01"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

@@ -1,0 +1,234 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2026-04-07",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/ch/2025-01-01",
+        "object": "roads",
+        "time": "2026-04-07T12:14:00+02:00",
+        "km": 59.1948
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "object": "roads",
+        "time": "2026-04-07T10:00:00+02:00",
+        "km": 159.15380616165197
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/ch/2025-01-01",
+      "version": null,
+      "file": "ch/ch-2025-01-01.orct.json",
+      "sha256": "1bcecf573c534a0ec6766fd3cd7e0b1dd5c0a5a4e5e798bba89b911fc416a9c4"
+    },
+    {
+      "id": "carbon-cost/de/2024-07-01",
+      "version": null,
+      "file": "de/de-2024-07-01.orct.json",
+      "sha256": "534aad811f70f9cdd771efdf67455f73125b89b9365c5fc737d7adbeefe3fe2a"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/ch/2025-01-01",
+        "charge": "distance_fee",
+        "component": "unspecified",
+        "objects": [
+          "roads"
+        ],
+        "row": 0,
+        "quantity": "2367.792",
+        "unit": "tkm",
+        "rate": "0.0239",
+        "amount": "56.5902288",
+        "currency": "CHF",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "159.15380616165197",
+        "unit": "km",
+        "rate": "0.155",
+        "amount": "24.66883995505605535",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "air",
+        "component": "air_pollution",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "159.15380616165197",
+        "unit": "km",
+        "rate": "0.023",
+        "amount": "3.66053754171799531",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "noise",
+        "component": "noise",
+        "objects": [
+          "roads"
+        ],
+        "row": 4,
+        "quantity": "159.15380616165197",
+        "unit": "km",
+        "rate": "0.012",
+        "amount": "1.90984567393982364",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/de/2024-07-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "roads"
+        ],
+        "row": 23,
+        "quantity": "159.15380616165197",
+        "unit": "km",
+        "rate": "0.158",
+        "amount": "25.14630137354101126",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "CHF",
+        "amount": "56.59"
+      },
+      {
+        "currency": "EUR",
+        "amount": "55.39"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "CH",
+      "region": "",
+      "dataset": "carbon-cost/ch/2025-01-01",
+      "charge": "distance_fee",
+      "component": "toll",
+      "currency": "CHF",
+      "amount": "56.5902288"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "24.66883995505605535"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "air",
+      "component": "air",
+      "currency": "EUR",
+      "amount": "3.66053754171799531"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "noise",
+      "component": "noise",
+      "currency": "EUR",
+      "amount": "1.90984567393982364"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DE",
+      "region": "",
+      "dataset": "carbon-cost/de/2024-07-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "EUR",
+      "amount": "25.14630137354101126"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "CHF",
+      "amount": "56.59"
+    },
+    {
+      "currency": "EUR",
+      "amount": "55.39"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "CHF",
+      "per_eur": "0.9242",
+      "rate_date": "2026-04-07"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

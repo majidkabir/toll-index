@@ -1,0 +1,142 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2024-12-03",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 5,
+      "energy": "electric",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/dk/2020-01-01",
+        "object": "roads",
+        "time": "2024-12-03T10:00:00+01:00",
+        "km": 302.86699999999996
+      },
+      {
+        "dataset": "carbon-cost/dk-bridges/2024-01-01",
+        "object": "st1:Storebælt",
+        "time": "2024-12-03T11:14:00+01:00",
+        "role": "entry"
+      },
+      {
+        "dataset": "carbon-cost/dk-bridges/2024-01-01",
+        "object": "st1:Storebælt",
+        "time": "2024-12-03T11:14:00+01:00",
+        "role": "exit"
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/dk-bridges/2024-01-01",
+      "version": null,
+      "file": "dk/dk-bridges-2024-01-01.orct.json",
+      "sha256": "9c8179d0ed44a6fc85be829b9ece24b3190495a4d8dbcbced1d41476e2ace9dc"
+    },
+    {
+      "id": "carbon-cost/dk/2020-01-01",
+      "version": null,
+      "file": "dk/dk-2020-01-01.orct.json",
+      "sha256": "f0e047acabe3dcb2e78d4773972dfad39aec553f93075b8c28ae6606f18a9e12"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/dk/2020-01-01",
+        "charge": "toll",
+        "component": "unspecified",
+        "objects": [
+          "roads"
+        ],
+        "row": 0,
+        "quantity": "1",
+        "unit": "product",
+        "rate": "89",
+        "amount": "89",
+        "currency": "DKK",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/dk-bridges/2024-01-01",
+        "charge": "system1",
+        "component": "unspecified",
+        "objects": [
+          "st1:Storebælt",
+          "st1:Storebælt"
+        ],
+        "row": 0,
+        "quantity": "1",
+        "unit": "trip",
+        "rate": "788",
+        "amount": "788",
+        "currency": "DKK",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "DKK",
+        "amount": "877.00"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "DK",
+      "region": "",
+      "dataset": "carbon-cost/dk/2020-01-01",
+      "charge": "toll",
+      "component": "toll",
+      "currency": "DKK",
+      "amount": "89"
+    },
+    {
+      "kind": "road_toll",
+      "country": "DK",
+      "region": "",
+      "dataset": "carbon-cost/dk-bridges/2024-01-01",
+      "charge": "system1",
+      "component": "toll",
+      "currency": "DKK",
+      "amount": "788"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "DKK",
+      "amount": "877.00"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "DKK",
+      "per_eur": "7.4589",
+      "rate_date": "2024-12-03"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

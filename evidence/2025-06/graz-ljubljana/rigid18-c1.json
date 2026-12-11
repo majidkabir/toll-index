@@ -1,0 +1,1497 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2025-06-03",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 1,
+      "energy": "diesel",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 2,
+      "train_length_m": 9.5,
+      "train_mass_kg": 18000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/at/2025-01-01",
+        "object": "roads",
+        "time": "2025-06-03T10:00:00+02:00",
+        "km": 46.68156954448455
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-001",
+        "time": "2025-06-03T10:44:00+02:00",
+        "km": 1.4911232896552988
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-002",
+        "time": "2025-06-03T10:45:00+02:00",
+        "km": 9.356772058082335
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-003",
+        "time": "2025-06-03T10:53:00+02:00",
+        "km": 2.5082074397948873
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-004",
+        "time": "2025-06-03T10:55:00+02:00",
+        "km": 4.589515857724962
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-005",
+        "time": "2025-06-03T10:58:00+02:00",
+        "km": 3.3776433927077676
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-006",
+        "time": "2025-06-03T11:01:00+02:00",
+        "km": 2.857506598267733
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-007",
+        "time": "2025-06-03T11:03:00+02:00",
+        "km": 2.336772031425312
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-008",
+        "time": "2025-06-03T11:05:00+02:00",
+        "km": 3.6697689114685517
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-009",
+        "time": "2025-06-03T11:08:00+02:00",
+        "km": 7.176479909833816
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-010",
+        "time": "2025-06-03T11:14:00+02:00",
+        "km": 2.5441678389555875
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-011",
+        "time": "2025-06-03T11:16:00+02:00",
+        "km": 8.896467910782036
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-012",
+        "time": "2025-06-03T11:23:00+02:00",
+        "km": 11.066397813311454
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-013",
+        "time": "2025-06-03T11:32:00+02:00",
+        "km": 6.319771992470251
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-014",
+        "time": "2025-06-03T11:37:00+02:00",
+        "km": 2.1689924225371726
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-015",
+        "time": "2025-06-03T11:39:00+02:00",
+        "km": 5.037943268035903
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-016",
+        "time": "2025-06-03T11:43:00+02:00",
+        "km": 2.333500637440352
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-017",
+        "time": "2025-06-03T11:45:00+02:00",
+        "km": 7.519985852737619
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-018",
+        "time": "2025-06-03T11:51:00+02:00",
+        "km": 2.1032988668056873
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-019",
+        "time": "2025-06-03T11:53:00+02:00",
+        "km": 7.909074427374435
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-020",
+        "time": "2025-06-03T11:59:00+02:00",
+        "km": 9.888195107560534
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-021",
+        "time": "2025-06-03T12:07:00+02:00",
+        "km": 9.283878240573898
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-022",
+        "time": "2025-06-03T12:15:00+02:00",
+        "km": 8.214715923056588
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-023",
+        "time": "2025-06-03T12:22:00+02:00",
+        "km": 3.6326585738799224
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-024",
+        "time": "2025-06-03T12:24:00+02:00",
+        "km": 3.3491652125388214
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-025",
+        "time": "2025-06-03T12:27:00+02:00",
+        "km": 5.539080628339889
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-026",
+        "time": "2025-06-03T12:32:00+02:00",
+        "km": 1.0942962584493614
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:a1-027",
+        "time": "2025-06-03T12:33:00+02:00",
+        "km": 1.5523634357644482
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "object": "sec:h3-107",
+        "time": "2025-06-03T12:34:00+02:00",
+        "km": 1.3807895636338117
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/at/2025-01-01",
+      "version": null,
+      "file": "at/at-2025-01-01.orct.json",
+      "sha256": "76e90677507f50c146a2961d217e6e8e68a847e472a64377cafaefce53c2079c"
+    },
+    {
+      "id": "carbon-cost/si/2025-01-01",
+      "version": null,
+      "file": "si/si-2025-01-01.orct.json",
+      "sha256": "992602ac44199fa9dc2370d39287607590f2fe48d8de4489453d83d131783ad9"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/at/2025-01-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "roads"
+        ],
+        "row": 3,
+        "quantity": "46.68156954448455",
+        "unit": "km",
+        "rate": "0.2186",
+        "amount": "10.20459110242432263",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/at/2025-01-01",
+        "charge": "air_noise",
+        "component": "air_pollution_noise",
+        "objects": [
+          "roads"
+        ],
+        "row": 3,
+        "quantity": "46.68156954448455",
+        "unit": "km",
+        "rate": "0.005",
+        "amount": "0.23340784772242275",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/at/2025-01-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "roads"
+        ],
+        "row": 12,
+        "quantity": "46.68156954448455",
+        "unit": "km",
+        "rate": "0.033",
+        "amount": "1.54049179496799015",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-001"
+        ],
+        "row": 31,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.134996",
+        "amount": "0.134996",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-002"
+        ],
+        "row": 58,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "1.158924",
+        "amount": "1.158924",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-003"
+        ],
+        "row": 85,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.305136",
+        "amount": "0.305136",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-004"
+        ],
+        "row": 112,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.528586",
+        "amount": "0.528586",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-005"
+        ],
+        "row": 139,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.393946",
+        "amount": "0.393946",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-006"
+        ],
+        "row": 166,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.306205",
+        "amount": "0.306205",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-007"
+        ],
+        "row": 193,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.270467",
+        "amount": "0.270467",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-008"
+        ],
+        "row": 220,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.435383",
+        "amount": "0.435383",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-009"
+        ],
+        "row": 247,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.805583",
+        "amount": "0.805583",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-010"
+        ],
+        "row": 274,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.350016",
+        "amount": "0.350016",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-011"
+        ],
+        "row": 301,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "1.082699",
+        "amount": "1.082699",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-012"
+        ],
+        "row": 328,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "1.292495",
+        "amount": "1.292495",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-013"
+        ],
+        "row": 355,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.764146",
+        "amount": "0.764146",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-014"
+        ],
+        "row": 382,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.237579",
+        "amount": "0.237579",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-015"
+        ],
+        "row": 409,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.624639",
+        "amount": "0.624639",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-016"
+        ],
+        "row": 436,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.267024",
+        "amount": "0.267024",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-017"
+        ],
+        "row": 463,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.891781",
+        "amount": "0.891781",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-018"
+        ],
+        "row": 490,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.254201",
+        "amount": "0.254201",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-019"
+        ],
+        "row": 517,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.937848",
+        "amount": "0.937848",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-020"
+        ],
+        "row": 544,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "1.180176",
+        "amount": "1.180176",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-021"
+        ],
+        "row": 571,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "1.030933",
+        "amount": "1.030933",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-022"
+        ],
+        "row": 598,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "1.047317",
+        "amount": "1.047317",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-023"
+        ],
+        "row": 625,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.432652",
+        "amount": "0.432652",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-024"
+        ],
+        "row": 652,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.413774",
+        "amount": "0.413774",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-025"
+        ],
+        "row": 679,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.641379",
+        "amount": "0.641379",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-026"
+        ],
+        "row": 706,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.134046",
+        "amount": "0.134046",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:a1-027"
+        ],
+        "row": 733,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.206234",
+        "amount": "0.206234",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "sections-si",
+        "component": "infrastructure",
+        "objects": [
+          "sec:h3-107"
+        ],
+        "row": 2947,
+        "quantity": "1",
+        "unit": "use",
+        "rate": "0.179401",
+        "amount": "0.179401",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-019"
+        ],
+        "row": 1,
+        "quantity": "7.899",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.049187073",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-020"
+        ],
+        "row": 1,
+        "quantity": "9.94",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.06189638",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-021"
+        ],
+        "row": 1,
+        "quantity": "8.683",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.054069041",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-022"
+        ],
+        "row": 1,
+        "quantity": "8.821",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.054928367",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-023"
+        ],
+        "row": 1,
+        "quantity": "3.644",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.022691188",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-024"
+        ],
+        "row": 1,
+        "quantity": "3.485",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.021701095",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-025"
+        ],
+        "row": 1,
+        "quantity": "5.402",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.033638254",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-026"
+        ],
+        "row": 1,
+        "quantity": "1.129",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.007030283",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:a1-027"
+        ],
+        "row": 1,
+        "quantity": "1.737",
+        "unit": "km",
+        "rate": "0.006227",
+        "amount": "0.010816299",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/si/2025-01-01",
+        "charge": "km-rail_surcharge",
+        "component": "other",
+        "objects": [
+          "sec:h3-107"
+        ],
+        "row": 0,
+        "quantity": "1.511",
+        "unit": "km",
+        "rate": "0.018681",
+        "amount": "0.028226991",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "EUR",
+        "amount": "28.63"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "AT",
+      "region": "",
+      "dataset": "carbon-cost/at/2025-01-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "10.20459110242432263"
+    },
+    {
+      "kind": "road_toll",
+      "country": "AT",
+      "region": "",
+      "dataset": "carbon-cost/at/2025-01-01",
+      "charge": "air_noise",
+      "component": "air_noise",
+      "currency": "EUR",
+      "amount": "0.23340784772242275"
+    },
+    {
+      "kind": "road_toll",
+      "country": "AT",
+      "region": "",
+      "dataset": "carbon-cost/at/2025-01-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "EUR",
+      "amount": "1.54049179496799015"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.134996"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "1.158924"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.305136"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.528586"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.393946"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.306205"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.270467"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.435383"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.805583"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.350016"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "1.082699"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "1.292495"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.764146"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.237579"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.624639"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.267024"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.891781"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.254201"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.937848"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "1.180176"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "1.030933"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "1.047317"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.432652"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.413774"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.641379"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.134046"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.206234"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "sections-si",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "0.179401"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.049187073"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.06189638"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.054069041"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.054928367"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.022691188"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.021701095"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.033638254"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.007030283"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.010816299"
+    },
+    {
+      "kind": "road_toll",
+      "country": "SI",
+      "region": "",
+      "dataset": "carbon-cost/si/2025-01-01",
+      "charge": "km-rail_surcharge",
+      "component": "toll",
+      "currency": "EUR",
+      "amount": "0.028226991"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "EUR",
+      "amount": "28.63"
+    }
+  ],
+  "rates": [],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}

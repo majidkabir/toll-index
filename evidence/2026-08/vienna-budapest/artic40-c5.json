@@ -1,0 +1,378 @@
+{
+  "carbon_cost": "v0.129.1",
+  "date": "2026-08-04",
+  "usage": {
+    "orct_usage": "0.3",
+    "vehicle": {
+      "axles": 2,
+      "co2_class": 5,
+      "energy": "electric",
+      "euro_class": "6",
+      "load_kg": 20000,
+      "train_axles": 5,
+      "train_length_m": 16.5,
+      "train_mass_kg": 40000
+    },
+    "events": [
+      {
+        "dataset": "carbon-cost/at/2026-01-01",
+        "object": "roads",
+        "time": "2026-08-04T10:00:00+02:00",
+        "km": 65.08037088945507
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "object": "road:motorway:suburban",
+        "time": "2026-08-04T10:56:00+02:00",
+        "km": 15.501046659775295
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "object": "road:motorway:interurban",
+        "time": "2026-08-04T10:56:00+02:00",
+        "km": 149.32637741616992
+      }
+    ]
+  },
+  "datasets": [
+    {
+      "id": "carbon-cost/at/2026-01-01",
+      "version": null,
+      "file": "at/at-2026-01-01.orct.json",
+      "sha256": "28f2f1f63708613c612998f08c34907d71243286d825841405db540037b36f4e"
+    },
+    {
+      "id": "carbon-cost/hu/2026-07-01",
+      "version": null,
+      "file": "hu/hu-2026-07-01.orct.json",
+      "sha256": "5e2f2e78c16e7a9cb908707e371d227e0cb6d5bb6fce9dd3470109b608e8eaf4"
+    }
+  ],
+  "statement": {
+    "orct_statement": "0.3",
+    "complete": true,
+    "lines": [
+      {
+        "dataset": "carbon-cost/at/2026-01-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "roads"
+        ],
+        "row": 2,
+        "quantity": "65.08037088945507",
+        "unit": "km",
+        "rate": "0.1149",
+        "amount": "7.477734615198387543",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/at/2026-01-01",
+        "charge": "air_noise",
+        "component": "air_pollution_noise",
+        "objects": [
+          "roads"
+        ],
+        "row": 2,
+        "quantity": "65.08037088945507",
+        "unit": "km",
+        "rate": "0.004",
+        "amount": "0.26032148355782028",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/at/2026-01-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "roads"
+        ],
+        "row": 2,
+        "quantity": "65.08037088945507",
+        "unit": "km",
+        "rate": "0",
+        "amount": "0",
+        "currency": "EUR",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "road:motorway:suburban"
+        ],
+        "row": 3,
+        "quantity": "15.501046659775295",
+        "unit": "km",
+        "rate": "134.5984",
+        "amount": "2086.416078731099066528",
+        "currency": "HUF",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "charge": "infrastructure",
+        "component": "infrastructure",
+        "objects": [
+          "road:motorway:interurban"
+        ],
+        "row": 3,
+        "quantity": "149.32637741616992",
+        "unit": "km",
+        "rate": "134.5984",
+        "amount": "20099.091478012605360128",
+        "currency": "HUF",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "charge": "air_noise",
+        "component": "air_pollution_noise",
+        "objects": [
+          "road:motorway:suburban"
+        ],
+        "row": 24,
+        "quantity": "15.501046659775295",
+        "unit": "km",
+        "rate": "10.88",
+        "amount": "168.6513876583552096",
+        "currency": "HUF",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "charge": "air_noise",
+        "component": "air_pollution_noise",
+        "objects": [
+          "road:motorway:interurban"
+        ],
+        "row": 56,
+        "quantity": "149.32637741616992",
+        "unit": "km",
+        "rate": "1.17",
+        "amount": "174.7118615769188064",
+        "currency": "HUF",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "road:motorway:suburban"
+        ],
+        "row": 15,
+        "quantity": "15.501046659775295",
+        "unit": "km",
+        "rate": "0",
+        "amount": "0",
+        "currency": "HUF",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      },
+      {
+        "dataset": "carbon-cost/hu/2026-07-01",
+        "charge": "co2",
+        "component": "co2",
+        "objects": [
+          "road:motorway:interurban"
+        ],
+        "row": 15,
+        "quantity": "149.32637741616992",
+        "unit": "km",
+        "rate": "0",
+        "amount": "0",
+        "currency": "HUF",
+        "tax_basis": "unknown",
+        "basis": "transcribed",
+        "sources": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "currency": "EUR",
+        "amount": "7.74"
+      },
+      {
+        "currency": "HUF",
+        "amount": "22528.87"
+      }
+    ],
+    "issues": []
+  },
+  "lines": [
+    {
+      "kind": "road_toll",
+      "country": "AT",
+      "region": "",
+      "dataset": "carbon-cost/at/2026-01-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "EUR",
+      "amount": "7.477734615198387543"
+    },
+    {
+      "kind": "road_toll",
+      "country": "AT",
+      "region": "",
+      "dataset": "carbon-cost/at/2026-01-01",
+      "charge": "air_noise",
+      "component": "air_noise",
+      "currency": "EUR",
+      "amount": "0.26032148355782028"
+    },
+    {
+      "kind": "road_toll",
+      "country": "AT",
+      "region": "",
+      "dataset": "carbon-cost/at/2026-01-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "EUR",
+      "amount": "0"
+    },
+    {
+      "kind": "road_toll",
+      "country": "HU",
+      "region": "",
+      "dataset": "carbon-cost/hu/2026-07-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "HUF",
+      "amount": "2086.416078731099066528"
+    },
+    {
+      "kind": "road_toll",
+      "country": "HU",
+      "region": "",
+      "dataset": "carbon-cost/hu/2026-07-01",
+      "charge": "infrastructure",
+      "component": "infrastructure",
+      "currency": "HUF",
+      "amount": "20099.091478012605360128"
+    },
+    {
+      "kind": "road_toll",
+      "country": "HU",
+      "region": "",
+      "dataset": "carbon-cost/hu/2026-07-01",
+      "charge": "air_noise",
+      "component": "air_noise",
+      "currency": "HUF",
+      "amount": "168.6513876583552096"
+    },
+    {
+      "kind": "road_toll",
+      "country": "HU",
+      "region": "",
+      "dataset": "carbon-cost/hu/2026-07-01",
+      "charge": "air_noise",
+      "component": "air_noise",
+      "currency": "HUF",
+      "amount": "174.7118615769188064"
+    },
+    {
+      "kind": "road_toll",
+      "country": "HU",
+      "region": "",
+      "dataset": "carbon-cost/hu/2026-07-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "HUF",
+      "amount": "0"
+    },
+    {
+      "kind": "road_toll",
+      "country": "HU",
+      "region": "",
+      "dataset": "carbon-cost/hu/2026-07-01",
+      "charge": "co2",
+      "component": "co2",
+      "currency": "HUF",
+      "amount": "0"
+    }
+  ],
+  "totals": [
+    {
+      "currency": "EUR",
+      "amount": "7.74"
+    },
+    {
+      "currency": "HUF",
+      "amount": "22528.87"
+    }
+  ],
+  "rates": [
+    {
+      "currency": "HUF",
+      "per_eur": "362.3",
+      "rate_date": "2026-08-04"
+    }
+  ],
+  "complete": true,
+  "issues": [],
+  "notes": []
+}
