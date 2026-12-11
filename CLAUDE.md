@@ -28,12 +28,16 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
 - Tests: `ORCT_DIR=<orct checkout at pins.json's commit> python3 -m unittest -v tests.test_tollindex`
   (a stand-in carbon-cost in tests/fakecc.py).
 
-## Open items (2026-12-10)
+## Status (2026-12-11)
 
-1. Done 2026-12-11: carbon-cost v0.129.0 has `/v1/carbon-cost/usage`, `/usage/price` and the feed
-   at `/v1/rates/index.json`; v0.129.1 (SI coverage by section) pinned in pins.json.
-2. He must add the repository secret `SOOTCASE_API_KEY` (an API key of a sootcase.org account) for Freeze.
-3. Freeze: push `checks/freeze-run` with `date=<latest first Tuesday>`, `lanes=all`, `regimes=yes`;
-   review every lane's route (countries, no ferries) before the first publication.
-4. First publication = launch: months 2024-01 to the latest, base 2026-01.
-5. Zenodo DOI: he enables the repo on zenodo.org (like carbon-cost) if he wants one.
+- Launched 2026-12-11: release `2026-12` = months 2024-01 to 2026-12, base 2026-01 = 100, 16 lanes x 3 trucks,
+  carbon-cost v0.129.1. Routes frozen on 2026-12-01 (`usages/v1/*/2026-12-01.json`), checked: tolls only, no ferries,
+  countries as expected.
+- Gaps: berlin-poznan 2024-01 to 2024-03 (carbon-cost has the A2 Świecko–Konin tariffs only from 2024-03-11), so
+  BASKET is empty those months.
+- January 2027 (valuation 2027-01-05): carbon-cost has no 2027 tables yet for Hungary (vienna-budapest) and the
+  Storebælt bridge (taastrup-aarhus). Those rows and BASKET wait until it does (retried until 2027-02-02).
+- German zero-emission trucks are 0: carbon-cost's DE table exempts CO2 class 5 until 2031-06-30.
+- `forward.py` prices future start dates with ORCT's reference calculator (no ECB rate exists for a future day);
+  EUR at the latest valuation date's rates (`rates_of`).
+- Zenodo DOI: he can enable the repo on zenodo.org if he wants one.
