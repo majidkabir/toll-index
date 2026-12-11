@@ -25,6 +25,9 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
   (pinned in pins.json, run as its Docker image), checks every row against ORCT's reference
   calculator and an independent re-dating (`tools/tollindex/redate.py`), appends rows, commits,
   releases. Blocked rows (missing tariffs) wait; the month is retried until the next valuation date.
+- Pin bump (daily 05:41 UTC, `checks/pin-run`): tries the latest carbon-cost release with `check_pin.py`; pins it if the
+  last 3 months reproduce, else opens an issue. Site release (`checks/site-run`): text-only `site-N`.
+- `tools/verify.py`: recomputes a release offline (ORCT reference calculator, stored datasets and rates).
 - Tests: `ORCT_DIR=<orct checkout at pins.json's commit> python3 -m unittest -v tests.test_tollindex`
   (a stand-in carbon-cost in tests/fakecc.py).
 
@@ -40,4 +43,6 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
 - German zero-emission trucks are 0: carbon-cost's DE table exempts CO2 class 5 until 2031-06-30.
 - `forward.py` prices future start dates with ORCT's reference calculator (no ECB rate exists for a future day);
   EUR at the latest valuation date's rates (`rates_of`).
+- `index_excl_co2` leaves out only CO2 parts the data separates (AT, DE, HU; DK from 2025-01; SK from 2025-07; NL from
+  2026-07). BE (Flanders' CO2 surcharge since 2026-07), CZ, PL, SI, CH are one amount: methodology § 6 says so.
 - Zenodo DOI: he can enable the repo on zenodo.org if he wants one.

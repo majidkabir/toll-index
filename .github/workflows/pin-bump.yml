@@ -1,0 +1,82 @@
+name: Pin bump
+# Every morning before Publish: when carbon-cost has a newer release than pins.json, try it.
+# It is pinned only if it reproduces the last three published months exactly (methodology § 9,
+# check 6); otherwise an issue says why and the old pin stays. New tariffs (a new year's tables, a
+# country's change) reach the index this way. Push checks/pin-run to run it now.
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  push:
+    branches: [main]
+    paths: [checks/pin-run]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Newer release?
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cur="$(python3 -c 'import json; print(json.load(open("pins.json"))["carbon_cost"] or "")')"
+          new="$(gh api repos/majidkabir/carbon-cost/releases/latest --jq .tag_name)"
+          echo "cur=$cur" >> "$GITHUB_OUTPUT"; echo "new=$new" >> "$GITHUB_OUTPUT"
+          newer="$(python3 -c '
+          import sys
+          v = lambda s: tuple(int(x) for x in s.lstrip("v").split("."))
+          cur, new = sys.argv[1], sys.argv[2]
+          print("yes" if new and (not cur or v(new) > v(cur)) else "no")' "$cur" "$new")"
+          echo "newer=$newer" >> "$GITHUB_OUTPUT"
+          echo "::notice::pinned $cur, latest carbon-cost $new, newer: $newer"
+      - name: Reproduce with the new release
+        id: check
+        if: steps.v.outputs.newer == 'yes'
+        env:
+          ORCT_DIR: ${{ github.workspace }}/.orct
+        run: |
+          git clone --quiet https://github.com/majidkabir/orct .orct
+          git -C .orct checkout --quiet "$(python3 -c 'import json; print(json.load(open("pins.json"))["orct"])')"
+          img="ghcr.io/majidkabir/carbon-cost:${{ steps.v.outputs.new }}"
+          docker pull -q "$img" || { echo "::notice::image $img not there yet; next run"; echo "ready=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+          docker run -d --name cc -p 8090:8090 "$img"
+          for i in $(seq 60); do curl -fsS localhost:8090/healthz >/dev/null 2>&1 && break; sleep 2; done
+          set +e
+          python3 tools/check_pin.py > out.txt 2>&1; rc=$?
+          cat out.txt
+          echo "ok=$([ $rc = 0 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Pin it
+        if: steps.check.outputs.ok == 'yes'
+        run: |
+          python3 - "${{ steps.v.outputs.new }}" <<'EOF'
+          import json, sys
+          p = json.load(open("pins.json"))
+          p["carbon_cost"] = sys.argv[1]
+          open("pins.json", "w").write(json.dumps(p, indent=2) + "\n")
+          EOF
+          git config user.name "toll-index publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Pin carbon-cost ${{ steps.v.outputs.new }} (reproduces the last three months)"
+          for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+          echo "::notice::pinned ${{ steps.v.outputs.new }}"
+      - name: Report a release that doesn't reproduce
+        if: steps.check.outputs.ok == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="carbon-cost ${{ steps.v.outputs.new }} doesn't reproduce the published months"
+          body="$(printf 'Pin check (methodology § 9, check 6) failed, so the index stays on %s.\n\n```\n%s\n```\n\nA person must look: a tariff fixed in carbon-cost is described in changes.md (published values stay); a bug is fixed in carbon-cost.' "${{ steps.v.outputs.cur }}" "$(tail -n 40 out.txt)")"
+          n="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')"
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          echo "::error::$title"
+          exit 1

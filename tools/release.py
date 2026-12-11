@@ -97,6 +97,10 @@ def main():
         add(tar, "toll-index/release.json", rel)
         for f in files:
             add(tar, "toll-index/" + f.replace(os.sep, "/"), open(path(f), "rb").read())
+        # series/index.json: the same rows as series/index.csv, as JSON (docs/release-format.md).
+        rows = series.read(open(path("series", "index.csv"), encoding="utf-8").read())
+        add(tar, "toll-index/series/index.json",
+            json.dumps(rows, ensure_ascii=False, indent=0).encode() + b"\n")
     gz = io.BytesIO()
     with gzip.GzipFile(fileobj=gz, mode="wb", mtime=0, filename="") as g:
         g.write(raw.getvalue())

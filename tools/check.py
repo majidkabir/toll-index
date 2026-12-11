@@ -92,8 +92,13 @@ def check_data():
                 problems.append("%s: dataset %s not in evidence" % (series.key(r), sha))
             elif sha256_bytes(open(p, "rb").read()) != sha:
                 problems.append("evidence/datasets/%s.orct.json doesn't match its SHA-256" % sha)
-        if r["lane"] != "BASKET" and not r["correction_of"]:
+        if r["lane"] != "BASKET":
             ev = path("evidence", r["month"], r["lane"], r["truck"] + ".json")
+            if r["correction_of"]:
+                # A correction's evidence is under its own tag: the corrected one plus one.
+                prev = r["correction_of"]
+                tag = "%s.%d" % (r["month"], int(prev.split(".")[1]) + 1 if "." in prev else 1)
+                ev = path("evidence", "corrections", tag, r["lane"], r["truck"] + ".json")
             if not os.path.exists(ev):
                 problems.append("%s: no evidence file" % (series.key(r),))
             else:
