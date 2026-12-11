@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from tollindex import series  # noqa: E402
-from tollindex.common import BASKET, dec, first_tuesday, path, sha256_bytes  # noqa: E402
+from tollindex.common import BASKET, dec, path, sha256_bytes  # noqa: E402
 from tollindex.pricing import COMPONENTS, CheckFailed, amounts, orct_module, priced_usage  # noqa: E402
 from tollindex.redate import Feed, parse_time, redate, same_events  # noqa: E402
 from tollindex.usages import select_usage  # noqa: E402
