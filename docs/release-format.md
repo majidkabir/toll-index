@@ -12,7 +12,9 @@ anyone else) use only the release assets, never the repository's branch.
 
 Tag: `YYYY-MM` for a monthly publication (`2027-01`), `YYYY-MM.N` for a correction inside the
 correction window (`2027-01.1`), `site-N` for a release that only changes text (methodology,
-clauses), not numbers.
+clauses), not numbers. A `site-N` release carries the numbers of the data release before it and
+names it in `release.json` (`data_release`). **Cite the data release** (`YYYY-MM` or `YYYY-MM.N`),
+never `site-N`: "Toll index, basket v1, release 2027-01 (published 2027-01-06)".
 
 ## Contents of `toll-index/`
 
@@ -65,6 +67,7 @@ and readers take the newest row per key.
 {
   "tag": "2027-01",
   "published": "2027-01-06",
+  "data_release": {"tag": "2027-01", "published": "2027-01-06"},
   "basket": "v1",
   "base_month": "2026-01",
   "latest_month": "2027-01",

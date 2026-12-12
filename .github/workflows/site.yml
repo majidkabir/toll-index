@@ -25,7 +25,10 @@ jobs:
           python3 tools/check.py
           n=$(( $(gh release list --limit 1000 --json tagName --jq '[.[] | select(.tagName | startswith("site-"))] | length') + 1 ))
           tag="site-$n"
-          python3 tools/release.py --tag "$tag"
-          gh release create "$tag" dist/toll-index.tar.gz dist/SHA256SUMS --title "Toll index $tag (text only)" \
+          # The numbers are the latest data release's: release.json names it, and readers cite it.
+          read -r dtag dpub < <(gh release list --limit 1000 --json tagName,publishedAt \
+            --jq '[.[] | select(.tagName | startswith("site-") | not)] | sort_by(.publishedAt) | last | "\(.tagName) \(.publishedAt[0:10])"')
+          python3 tools/release.py --tag "$tag" --data-release "$dtag" --data-published "$dpub"
+          gh release create "$tag" dist/toll-index.tar.gz dist/SHA256SUMS --title "Toll index $tag (text only; numbers of $dtag)" \
             --notes "$(head -n 20 checks/site-run)"
           echo "::notice::published $tag"

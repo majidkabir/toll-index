@@ -42,7 +42,7 @@ def changes_list(text, n=6):
     return out
 
 
-def summary(tag, today):
+def summary(tag, today, data_release=None):
     rows = series.read(open(path("series", "index.csv"), encoding="utf-8").read())
     latest = series.latest(rows)
     month = max(r["month"] for r in rows)
@@ -58,7 +58,11 @@ def summary(tag, today):
                     "change_12m": change(r["index_total"], year and year["index_total"])})
     pins = json.load(open(path("pins.json"), encoding="utf-8"))
     return {
-        "tag": tag, "published": today.isoformat(), "basket": BASKET, "base_month": BASE_MONTH,
+        "tag": tag, "published": today.isoformat(),
+        # The release whose numbers these are: the tag itself, or for a text-only site-N release
+        # the data release before it. Cite this one (docs/release-format.md).
+        "data_release": data_release or {"tag": tag, "published": today.isoformat()},
+        "basket": BASKET, "base_month": BASE_MONTH,
         "latest_month": month, "valuation_date": mine[0]["valuation_date"],
         "final_from": max(r["final_from"] for r in mine),
         "carbon_cost": pins["carbon_cost"], "orct": pins["orct"],
@@ -79,7 +83,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True)
     ap.add_argument("--today", default=date.today().isoformat())
+    ap.add_argument("--data-release", help="site-N only: tag of the data release before it")
+    ap.add_argument("--data-published", help="site-N only: that release's publication date")
     a = ap.parse_args()
+    data_release = None
+    if a.tag.startswith("site-"):
+        if not (a.data_release and a.data_published) or a.data_release.startswith("site-"):
+            sys.exit("a site-N release needs --data-release and --data-published of the data release before it")
+        date.fromisoformat(a.data_published)
+        data_release = {"tag": a.data_release, "published": a.data_published}
     files = []
     for top in INCLUDE:
         p = path(top)
@@ -93,7 +105,7 @@ def main():
     files.sort()
     raw = io.BytesIO()
     with tarfile.open(fileobj=raw, mode="w", format=tarfile.PAX_FORMAT) as tar:
-        rel = json.dumps(summary(a.tag, date.fromisoformat(a.today)), ensure_ascii=False, indent=1).encode() + b"\n"
+        rel = json.dumps(summary(a.tag, date.fromisoformat(a.today), data_release), ensure_ascii=False, indent=1).encode() + b"\n"
         add(tar, "toll-index/release.json", rel)
         for f in files:
             add(tar, "toll-index/" + f.replace(os.sep, "/"), open(path(f), "rb").read())

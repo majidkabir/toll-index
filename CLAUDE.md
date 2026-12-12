@@ -26,7 +26,8 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
   calculator and an independent re-dating (`tools/tollindex/redate.py`), appends rows, commits,
   releases. Blocked rows (missing tariffs) wait; the month is retried until the next valuation date.
 - Pin bump (daily 05:41 UTC, `checks/pin-run`): tries the latest carbon-cost release with `check_pin.py`; pins it if the
-  last 3 months reproduce, else opens an issue. Site release (`checks/site-run`): text-only `site-N`.
+  last 3 months reproduce, else opens an issue. Site release (`checks/site-run`): text-only `site-N`; its release.json names the data release it carries
+  (`data_release`), which is what readers cite and sootcase.org shows.
 - `tools/verify.py`: recomputes a release offline (ORCT reference calculator, stored datasets and rates).
 - Tests: `ORCT_DIR=<orct checkout at pins.json's commit> python3 -m unittest -v tests.test_tollindex`
   (a stand-in carbon-cost in tests/fakecc.py).

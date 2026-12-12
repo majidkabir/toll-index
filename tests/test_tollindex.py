@@ -232,6 +232,17 @@ class Flow(unittest.TestCase):
         self.assertIn("toll-index/methodology.md", names)
         basket = next(x for x in rel["latest"] if x["lane"] == "BASKET" and x["truck"] == "artic40-c1")
         self.assertTrue(basket["change_1m"] != "")
+        # A data release names itself as the release to cite.
+        self.assertEqual(rel["data_release"], {"tag": "2027-01.1", "published": "2027-01-08"})
+        # A text-only site-N release must name the data release whose numbers it carries.
+        code, out = run(self.root, "tools/release.py", "--tag", "site-1", "--today", "2027-01-09")
+        self.assertNotEqual(code, 0)
+        code, out = run(self.root, "tools/release.py", "--tag", "site-1", "--today", "2027-01-09",
+                        "--data-release", "2027-01.1", "--data-published", "2027-01-08")
+        self.assertEqual(code, 0, out)
+        with tarfile.open(os.path.join(self.root, "dist", "toll-index.tar.gz")) as t:
+            rel = json.load(t.extractfile("toll-index/release.json"))
+        self.assertEqual((rel["tag"], rel["data_release"]["tag"]), ("site-1", "2027-01.1"))
 
     def test_regime_from_the_stored_route(self):
         """A month the frozen usage can't price gets a usage of its own from the stored route
