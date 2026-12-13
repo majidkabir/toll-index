@@ -40,6 +40,23 @@ whose tariffs carbon-cost has from 2024 to now with no gap. A lane is one trip f
 a destination, departing at 10:00 local time, with the driving and rest times of Regulation (EC)
 561/2006.
 
+How the lanes were chosen. The only fixed rule is the country list above: a country whose
+tariffs aren't there for every month since January 2024 would break the series, so France, Italy,
+Spain and others are left out until they are. Within those countries the lanes were picked so that:
+
+- every one of the 11 countries is on at least one lane, so a tariff change in any of them shows;
+- both regions of Belgium (Flanders, Wallonia), Denmark's bridge tolls (Storebælt) and Poland's
+  privately run A2 motorway are on a lane, as they are charged apart from the national toll;
+- the main North Sea ports are on lanes (Rotterdam, Antwerp, Hamburg);
+- some lanes stay in one country (Hamburg – Munich, Warsaw – Katowice, Basel – Chiasso across
+  the Alps) and some cross borders, as most international road freight does.
+
+The lanes were **not** chosen or weighted by how much freight runs on them: there is no open
+source for freight volumes per lane. `BASKET` is the plain sum of the 16 lanes, so it moves most
+with the lanes that cost the most: for the 40 t diesel truck in December 2026, Basel – Chiasso,
+Duisburg – Linz and Hamburg – Munich were 44% of it. For a contract,
+a lane close to the real route usually tracks its tolls better than `BASKET`.
+
 `basket/v1/trucks.json` lists three trucks: a 40 t articulated truck with 5 axles, Euro VI,
 CO2 emission class 1 (the diesel reference); the same truck in CO2 class 5 (zero-emission); and
 an 18 t rigid truck with 2 axles, Euro VI, CO2 class 1. Each truck is priced on the same route
