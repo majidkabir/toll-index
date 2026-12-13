@@ -37,8 +37,9 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
 - Launched 2026-12-11: release `2026-12` = months 2024-01 to 2026-12, base 2026-01 = 100, 16 lanes x 3 trucks,
   carbon-cost v0.129.1. Routes frozen on 2026-12-01 (`usages/v1/*/2026-12-01.json`), checked: tolls only, no ferries,
   countries as expected.
-- Gaps: berlin-poznan 2024-01 to 2024-03 (carbon-cost has the A2 Świecko–Konin tariffs only from 2024-03-11), so
-  BASKET is empty those months.
+- Gaps: berlin-poznan 2024-01 to 2024-03 (at launch carbon-cost had the A2 Świecko–Konin tariffs only from 2024-03-11),
+  so BASKET is empty those months. carbon-cost v0.129.5 (pinned 2026-12-13) has them from 2023-03-09; the months stay
+  empty (§ 8, noted in changes.md).
 - January 2027 (valuation 2027-01-05): carbon-cost v0.129.4 (pinned 2026-12-13) has the 2027 tables for Hungary
   (vienna-budapest; the 2026 rates +1.3% CPI, matching the toll collector's published table) and the Storebælt bridge
   (taastrup-aarhus; its 2027 price list). The row needs the ECB rate of 5 January, so it publishes on 6 January.
