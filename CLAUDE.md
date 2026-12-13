@@ -1,6 +1,6 @@
 # Handover for Claude sessions
 
-Read first. Last updated 2026-12-10.
+Read first. Last updated 2026-12-13.
 
 ## What this is
 
@@ -39,8 +39,10 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
   countries as expected.
 - Gaps: berlin-poznan 2024-01 to 2024-03 (carbon-cost has the A2 Świecko–Konin tariffs only from 2024-03-11), so
   BASKET is empty those months.
-- January 2027 (valuation 2027-01-05): carbon-cost has no 2027 tables yet for Hungary (vienna-budapest) and the
-  Storebælt bridge (taastrup-aarhus). Those rows and BASKET wait until it does (retried until 2027-02-02).
+- January 2027 (valuation 2027-01-05): carbon-cost v0.129.4 (pinned 2026-12-13) has the 2027 tables for Hungary
+  (vienna-budapest; the 2026 rates +1.3% CPI, matching the toll collector's published table) and the Storebælt bridge
+  (taastrup-aarhus; its 2027 price list). The row needs the ECB rate of 5 January, so it publishes on 6 January.
+  If Hungary adopts its draft list of new tolled sections from 2027, its table needs rebuilding.
 - German zero-emission trucks are 0: carbon-cost's DE table exempts CO2 class 5 until 2031-06-30.
 - `forward.py` prices future start dates with ORCT's reference calculator (no ECB rate exists for a future day);
   EUR at the latest valuation date's rates (`rates_of`).
