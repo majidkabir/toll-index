@@ -11,7 +11,7 @@ anyone else) use only the release assets, never the repository's branch.
 | `SHA256SUMS` | `sha256sum` line for `toll-index.tar.gz` |
 
 Tag: `YYYY-MM` for a monthly publication (`2027-01`), `YYYY-MM.N` for a correction inside the
-correction window (`2027-01.1`), `site-N` for a release that only changes text (methodology,
+correction window (`2027-01.1`; one that corrects several months is tagged with the newest one's), `site-N` for a release that only changes text (methodology,
 clauses), not numbers. A `site-N` release carries the numbers of the data release before it and
 names it in `release.json` (`data_release`). **Cite the data release** (`YYYY-MM` or `YYYY-MM.N`),
 never `site-N`: "Toll index, basket v1, release 2027-01 (published 2027-01-06)".
@@ -29,7 +29,7 @@ never `site-N`: "Toll index, basket v1, release 2027-01 (published 2027-01-06)".
 | `series/by_country.csv` | Amounts per country of every row |
 | `series/forward.csv` | Announced tariffs priced on their start dates (not index values) |
 | `evidence/YYYY-MM/<lane>/<truck>.json` | carbon-cost's priced answer for that row |
-| `evidence/corrections/<tag>/<lane>/<truck>.json` | The priced answer behind a correction row, under the correction's tag (`YYYY-MM.N`) |
+| `evidence/corrections/<tag>/<lane>/<truck>.json` | The priced answer behind a correction row, under its month's correction tag (`YYYY-MM.N`, the row's month) |
 | `evidence/datasets/<sha256>.orct.json` | Every tariff dataset used, by its SHA-256 |
 | `usages/v1/<lane>/<date>.json` | The frozen usages of a lane, each used from its date on (see methodology) |
 
@@ -53,7 +53,7 @@ UTF-8, comma-separated, header row, `.` decimals, one row per (`basket`, `month`
 | `index_base_fx` | `eur_total_base_fx` ÷ base month's `eur_total` × 100 |
 | `published` | Date first published |
 | `final_from` | First day the value is final: `published` + 10 days. Before it, a correction can still follow |
-| `correction_of` | Empty, or the tag this row corrects |
+| `correction_of` | Empty, or the tag this row corrects: its month's tag (`YYYY-MM`, then `YYYY-MM.1`, ...). A correction release can correct several months (a corrected base month changes every month's index); it is tagged with its newest month's correction tag |
 | `carbon_cost` | carbon-cost release that priced it |
 | `datasets` | SHA-256 of the datasets used, `;`-separated |
 

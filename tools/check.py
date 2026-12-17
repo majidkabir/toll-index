@@ -69,14 +69,23 @@ def check_data():
     latest = series.latest(rows)
     lane_ids = [l["id"] for l in lanes()]
     truck_ids = [t["id"] for t in trucks()]
-    bases = {}
-    for t in truck_ids:
-        for lane in lane_ids + ["BASKET"]:
-            b = latest.get((BASKET, BASE_MONTH, lane, t))
-            if b is not None:
-                bases[(lane, t)] = (dec(b["eur_total"]), dec(b["eur_co2"]))
+    # Each row's index was computed against the base-month row current when it was published: the
+    # newest one published on or before it (a correction of the base month changes later rows' base).
+    base_rows = {}
+    for b in rows:
+        if b["basket"] == BASKET and b["month"] == BASE_MONTH:
+            base_rows.setdefault((b["lane"], b["truck"]), []).append(b)
+
+    def base_of(r):
+        cands = [b for b in base_rows.get((r["lane"], r["truck"]), []) if b["published"] <= r["published"]]
+        if not cands:
+            return None
+        b = max(cands, key=lambda b: (b["published"], b["correction_of"] != "", b["correction_of"]))
+        return (dec(b["eur_total"]), dec(b["eur_co2"]))
+
     for r in rows:
         k = (r["lane"], r["truck"])
+        bases = {k: base_of(r)} if base_of(r) is not None else {}
         if r["lane"] not in lane_ids + ["BASKET"] or r["truck"] not in truck_ids:
             problems.append("unknown lane or truck: %s" % (series.key(r),))
             continue
