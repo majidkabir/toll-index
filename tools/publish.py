@@ -2,7 +2,7 @@
 """Prices the months due and appends them to series/ (methodology §§ 5-9).
 
   publish.py [--today YYYY-MM-DD] [--carbon-cost URL]
-  publish.py --correct YYYY-MM [--today ...]
+  publish.py --correct YYYY-MM|all [--today ...]
 
 Needs a carbon-cost server (pins.json's release) and ORCT's reference calculator (ORCT_DIR).
 Writes nothing when any check fails. Prints what it published; exit 0 also when nothing was due.
@@ -215,7 +215,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--today", default=date.today().isoformat())
     ap.add_argument("--carbon-cost", default=os.environ.get("CARBON_COST_URL", "http://localhost:8090"))
-    ap.add_argument("--correct", metavar="YYYY-MM")
+    ap.add_argument("--correct", metavar="YYYY-MM|all",
+                    help="re-price one published month, or every month still inside its correction window")
     a = ap.parse_args()
     today = date.fromisoformat(a.today)
     pins = load(path("pins.json"))
@@ -311,48 +312,82 @@ def latest_datasets(month):
     return out
 
 
-def correct(month, run, rows, today):
-    """Re-prices a published month; appends correction rows where values differ, only inside the
-    correction window (methodology § 8)."""
+def correct(which, run, rows, today):
+    """Re-prices published months and appends correction rows where values differ, only inside the
+    correction window (methodology § 8). which: one month (YYYY-MM), or "all": every published
+    month whose values aren't final yet. A corrected base month changes the index of every month
+    of its lanes, so with "all" those months are corrected too. Each month's corrections carry that
+    month's tag sequence (YYYY-MM, YYYY-MM.1, ...) in correction_of and keep their evidence under
+    evidence/corrections/<month>.<n>; the release is tagged with the newest month's."""
     latest = series.latest(rows)
-    mine = {k: r for k, r in latest.items() if k[1] == month}
-    if not mine:
-        raise SystemExit("%s is not published" % month)
-    if any(today >= date.fromisoformat(r["final_from"]) for r in mine.values()):
-        raise SystemExit("%s is final: document the error in changes.md, the values stay" % month)
-    run.price_month(month)
+    published = sorted({k[1] for k in latest})
+    if which == "all":
+        todo = [m for m in published
+                if all(today < date.fromisoformat(r["final_from"]) for k, r in latest.items() if k[1] == m)]
+        if not todo:
+            raise SystemExit("no published month is inside its correction window")
+    else:
+        todo = [which]
+    for month in todo:
+        mine = [r for k, r in latest.items() if k[1] == month]
+        if not mine:
+            raise SystemExit("%s is not published" % month)
+        if any(today >= date.fromisoformat(r["final_from"]) for r in mine):
+            raise SystemExit("%s is final: document the error in changes.md, the values stay" % month)
+    if which == BASE_MONTH:
+        raise SystemExit("%s is the base month: it sets every month's index, so correct with --correct all" % BASE_MONTH)
+    if BASE_MONTH in todo and set(published) - set(todo):
+        raise SystemExit("the base month can be corrected only with every month after it: %s are final"
+                         % ", ".join(sorted(set(published) - set(todo))))
+    for month in sorted(set(todo) | {BASE_MONTH}):
+        run.price_month(month)
     base, rates = base_values(rows, run)
+    if BASE_MONTH in todo:
+        # The corrected base month's values are what every month's index uses.
+        base = {}
+        for lane in [l["id"] for l in lanes()]:
+            for t in [tr["id"] for tr in trucks()]:
+                k = (BASE_MONTH, lane, t)
+                if k in run.priced:
+                    am = run.priced[k][2]
+                    base[(lane, t)] = (am["eur_total"], am["components"]["co2"])
     add_basket_base(base)
-    tags = [r["correction_of"] for r in rows if r["month"] == month and r["correction_of"]]
-    n = len({t for t in tags}) + 1
-    prev_tag = month if n == 1 else "%s.%d" % (month, n - 1)
-    fresh, fresh_c = rows_for(month, run, base, rates, today, correction_of=prev_tag)
     compare = [c for c in series.COLUMNS if c.startswith(("eur_", "index_"))]
-    changed = [r for r in fresh if (r["basket"], r["month"], r["lane"], r["truck"]) in mine
-               and any(r[c] != mine[(r["basket"], r["month"], r["lane"], r["truck"])][c] for c in compare)]
-    if not changed:
+    all_rows, new_country, tags = list(rows), [], []
+    for month in todo:
+        mine = {k: r for k, r in latest.items() if k[1] == month}
+        prev = [r["correction_of"] for r in rows if r["month"] == month and r["correction_of"]]
+        n = len(set(prev)) + 1
+        prev_tag = month if n == 1 else "%s.%d" % (month, n - 1)
+        fresh, fresh_c = rows_for(month, run, base, rates, today, correction_of=prev_tag)
+        changed = [r for r in fresh if (r["basket"], r["month"], r["lane"], r["truck"]) in mine
+                   and any(r[c] != mine[(r["basket"], r["month"], r["lane"], r["truck"])][c] for c in compare)]
+        if not changed:
+            continue
+        for r in changed:
+            r["final_from"] = mine[(r["basket"], r["month"], r["lane"], r["truck"])]["final_from"]
+        all_rows += changed
+        keys = {(r["lane"], r["truck"]) for r in changed}
+        new_country += [c for c in fresh_c if (c["lane"], c["truck"]) in keys]
+        tag = "%s.%d" % (month, n)
+        p = path("evidence", "corrections", tag)
+        for (m, lane, t), (raw, _, _, _) in run.priced.items():
+            if m == month and (lane, t) in keys:
+                os.makedirs(os.path.join(p, lane), exist_ok=True)
+                with open(os.path.join(p, lane, t + ".json"), "wb") as f:
+                    f.write(raw)
+        tags.append(tag)
+        print("corrected: %s (%d rows), tag %s" % (month, len(changed), tag))
+    if not tags:
         print("no difference: nothing to correct")
         return 0
-    for r in changed:
-        r["final_from"] = mine[(r["basket"], r["month"], r["lane"], r["truck"])]["final_from"]
-    all_rows = rows + changed
     problems = series.append_only(rows, all_rows)
     if problems:
         raise SystemExit("append-only check failed: %s" % problems)
     write_text(INDEX, series.write(all_rows))
-    keys = {(r["lane"], r["truck"]) for r in changed}
-    write_text(BY_COUNTRY, series.write(read_rows(BY_COUNTRY) + [c for c in fresh_c if (c["lane"], c["truck"]) in keys],
-                                        series.BY_COUNTRY))
+    write_text(BY_COUNTRY, series.write(read_rows(BY_COUNTRY) + new_country, series.BY_COUNTRY))
     save_evidence(run, None)
-    tag = "%s.%d" % (month, n)
-    p = path("evidence", "corrections", tag)
-    for (m, lane, t), (raw, _, _, _) in run.priced.items():
-        if (lane, t) in keys:
-            os.makedirs(os.path.join(p, lane), exist_ok=True)
-            with open(os.path.join(p, lane, t + ".json"), "wb") as f:
-                f.write(raw)
-    print("corrected: %s (%d rows), tag %s" % (month, len(changed), tag))
-    write_tag(tag)
+    write_tag(max(tags))
     return 0
 
 

@@ -185,6 +185,31 @@ class Flow(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.commit("launch")
 
+        # An error found in the launch's correction window, the base month included: every month
+        # of the lane is corrected (its index too), each under its own month's tag; one release.
+        self.fake.rates["DKK"] = Decimal("7.0000")
+        code, out = run(self.root, "tools/publish.py", "--correct", "2026-01", "--today", "2026-12-05", cc)
+        self.assertNotEqual(code, 0)
+        self.assertIn("--correct all", out)
+        code, out = run(self.root, "tools/publish.py", "--correct", "all", "--today", "2026-12-05", cc)
+        self.assertEqual(code, 0, out)
+        corr = [r for r in self.rows() if r["correction_of"]]
+        self.assertEqual({r["month"] for r in corr}, set(months("2024-01", "2026-12")))
+        self.assertTrue(all(r["correction_of"] == r["month"] and r["published"] == "2026-12-05"
+                            and r["final_from"] == "2026-12-12" for r in corr), corr[:2])
+        self.assertTrue(all(r["lane"] in ("dk-de", "BASKET") for r in corr))
+        latest = series.latest(self.rows())
+        self.assertTrue(all(r["index_total"] == "100.00" for k, r in latest.items() if k[1] == "2026-01"))
+        self.assertEqual(open(os.path.join(self.root, ".release-tag")).read().strip(), "2026-12.1")
+        self.assertTrue(os.path.exists(os.path.join(self.root, "evidence", "corrections", "2024-05.1", "dk-de", "artic40-c1.json")))
+        code, out = run(self.root, "tools/check.py", "--base", "HEAD")
+        self.assertEqual(code, 0, out)
+        self.commit("correction of the launch")
+        code, out = run(self.root, "tools/verify.py", "--all")
+        self.assertEqual(code, 0, out)
+        code, out = run(self.root, "tools/publish.py", "--correct", "all", "--today", "2026-12-13", cc)
+        self.assertNotEqual(code, 0)
+
         # Nothing due the same day; January 2027 the day after its valuation date.
         code, out = run(self.root, "tools/publish.py", "--today", "2026-12-03", cc)
         self.assertIn("nothing due", out)
@@ -201,7 +226,7 @@ class Flow(unittest.TestCase):
         self.fake.rates["DKK"] = Decimal("6.9000")
         code, out = run(self.root, "tools/publish.py", "--correct", "2027-01", "--today", "2027-01-08", cc)
         self.assertEqual(code, 0, out)
-        corr = [r for r in self.rows() if r["correction_of"]]
+        corr = [r for r in self.rows() if r["correction_of"] and r["month"] == "2027-01"]
         self.assertTrue(corr and all(r["correction_of"] == "2027-01" for r in corr), corr)
         self.assertTrue(all(r["lane"] in ("dk-de", "BASKET") for r in corr))
         code, out = run(self.root, "tools/check.py", "--base", "HEAD")
