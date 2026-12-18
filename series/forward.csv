@@ -2,9 +2,12 @@ date,lane,truck,amounts,eur_total,eur_co2,rates_of,new_datasets,note
 2027-01-05,padborg-hamburg,artic40-c1,DKK 0.00; EUR 52.76,52.76,23.95,2026-12-01,carbon-cost/dk/2027-01-05,
 2027-01-05,padborg-hamburg,artic40-c5,DKK 0.00,0.00,0.00,2026-12-01,carbon-cost/dk/2027-01-05,
 2027-01-05,padborg-hamburg,rigid18-c1,DKK 0.00; EUR 36.08,36.08,15.16,2026-12-01,carbon-cost/dk/2027-01-05,
-2027-01-05,taastrup-aarhus,artic40-c1,,,,2026-12-01,carbon-cost/dk/2027-01-05,not priced: dk-bridges: 0 datasets in force on 2027-01-05; dk-bridges: 0 datasets in force on 2027-01-05
-2027-01-05,taastrup-aarhus,artic40-c5,,,,2026-12-01,carbon-cost/dk/2027-01-05,not priced: dk-bridges: 0 datasets in force on 2027-01-05; dk-bridges: 0 datasets in force on 2027-01-05
-2027-01-05,taastrup-aarhus,rigid18-c1,,,,2026-12-01,carbon-cost/dk/2027-01-05,not priced: dk-bridges: 0 datasets in force on 2027-01-05; dk-bridges: 0 datasets in force on 2027-01-05
+2027-01-01,taastrup-aarhus,artic40-c1,DKK 1164.35,155.79,24.31,2026-12-01,carbon-cost/dk-bridges/2027-01-01,
+2027-01-05,taastrup-aarhus,artic40-c1,DKK 1164.35,155.79,24.31,2026-12-01,carbon-cost/dk/2027-01-05,
+2027-01-01,taastrup-aarhus,artic40-c5,DKK 870.57,116.48,0.00,2026-12-01,carbon-cost/dk-bridges/2027-01-01,
+2027-01-05,taastrup-aarhus,artic40-c5,DKK 870.57,116.48,0.00,2026-12-01,carbon-cost/dk/2027-01-05,
+2027-01-01,taastrup-aarhus,rigid18-c1,DKK 828.47,110.85,20.26,2026-12-01,carbon-cost/dk-bridges/2027-01-01,
+2027-01-05,taastrup-aarhus,rigid18-c1,DKK 828.47,110.85,20.26,2026-12-01,carbon-cost/dk/2027-01-05,
 2027-01-01,rotterdam-duisburg,artic40-c1,EUR 49.99,49.99,22.76,2026-12-01,carbon-cost/nl/2027-01-01,
 2027-01-01,rotterdam-duisburg,artic40-c5,EUR 5.35,5.35,0.00,2026-12-01,carbon-cost/nl/2027-01-01,
 2027-01-01,rotterdam-duisburg,rigid18-c1,EUR 40.35,40.35,17.01,2026-12-01,carbon-cost/nl/2027-01-01,
@@ -20,15 +23,15 @@ date,lane,truck,amounts,eur_total,eur_co2,rates_of,new_datasets,note
 2027-01-01,munich-vienna,artic40-c1,EUR 177.86,177.86,42.73,2026-12-01,carbon-cost/at/2027-01-01,
 2027-01-01,munich-vienna,artic40-c5,EUR 28.83,28.83,0.00,2026-12-01,carbon-cost/at/2027-01-01,
 2027-01-01,munich-vienna,rigid18-c1,EUR 93.92,93.92,23.99,2026-12-01,carbon-cost/at/2027-01-01,
-2027-01-01,berlin-poznan,artic40-c1,EUR 32.68; PLN 148.04,66.00,14.84,2026-12-01,carbon-cost/pl/2027-01-01,
-2027-01-01,berlin-poznan,artic40-c5,PLN 148.04,33.32,0.00,2026-12-01,carbon-cost/pl/2027-01-01,
-2027-01-01,berlin-poznan,rigid18-c1,EUR 22.35; PLN 111.04,47.34,9.39,2026-12-01,carbon-cost/pl/2027-01-01,
+2027-01-01,berlin-poznan,artic40-c1,EUR 32.68; PLN 166.71,70.21,14.84,2026-12-01,carbon-cost/pl/2027-01-01,
+2027-01-01,berlin-poznan,artic40-c5,PLN 166.71,37.53,0.00,2026-12-01,carbon-cost/pl/2027-01-01,
+2027-01-01,berlin-poznan,rigid18-c1,EUR 22.35; PLN 90.28,42.67,9.39,2026-12-01,carbon-cost/pl/2027-01-01,
 2027-01-01,warsaw-katowice,artic40-c1,PLN 167.83,37.78,0.00,2026-12-01,carbon-cost/pl/2027-01-01,
 2027-01-01,warsaw-katowice,artic40-c5,PLN 167.83,37.78,0.00,2026-12-01,carbon-cost/pl/2027-01-01,
 2027-01-01,warsaw-katowice,rigid18-c1,PLN 167.83,37.78,0.00,2026-12-01,carbon-cost/pl/2027-01-01,
-2027-01-01,vienna-budapest,artic40-c1,,,,2026-12-01,carbon-cost/at/2027-01-01,not priced: hu: 0 datasets in force on 2027-01-01; hu: 0 datasets in force on 2027-01-01
-2027-01-01,vienna-budapest,artic40-c5,,,,2026-12-01,carbon-cost/at/2027-01-01,not priced: hu: 0 datasets in force on 2027-01-01; hu: 0 datasets in force on 2027-01-01
-2027-01-01,vienna-budapest,rigid18-c1,,,,2026-12-01,carbon-cost/at/2027-01-01,not priced: hu: 0 datasets in force on 2027-01-01; hu: 0 datasets in force on 2027-01-01
+2027-01-01,vienna-budapest,artic40-c1,EUR 38.57; HUF 27947.10,114.40,20.10,2026-12-01,carbon-cost/at/2027-01-01;carbon-cost/hu/2027-01-01,
+2027-01-01,vienna-budapest,artic40-c5,EUR 8.00; HUF 22797.25,69.86,0.00,2026-12-01,carbon-cost/at/2027-01-01;carbon-cost/hu/2027-01-01,
+2027-01-01,vienna-budapest,rigid18-c1,EUR 18.69; HUF 11490.24,49.87,10.13,2026-12-01,carbon-cost/at/2027-01-01;carbon-cost/hu/2027-01-01,
 2027-01-01,graz-ljubljana,artic40-c1,EUR 69.42,69.42,4.99,2026-12-01,carbon-cost/at/2027-01-01,
 2027-01-01,graz-ljubljana,artic40-c5,EUR 18.03,18.03,0.00,2026-12-01,carbon-cost/at/2027-01-01,
 2027-01-01,graz-ljubljana,rigid18-c1,EUR 32.31,32.31,2.55,2026-12-01,carbon-cost/at/2027-01-01,
