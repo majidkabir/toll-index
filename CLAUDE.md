@@ -49,4 +49,7 @@ format: docs/release-format.md. Published as GitHub releases; sootcase.org/toll-
   EUR at the latest valuation date's rates (`rates_of`).
 - `index_excl_co2` leaves out only CO2 parts the data separates (AT, DE, HU; DK from 2025-01; SK from 2025-07; NL from
   2026-07). BE (Flanders' CO2 surcharge since 2026-07), CZ, PL, SI, CH are one amount: methodology § 6 says so.
+- Correction 2026-12.1 (2026-12-18): Berlin – Poznań's A2 was category 3 and with VAT; carbon-cost v0.129.8 prices it
+  category 4 (axles of vehicle + trailer, as plazas count) without VAT. `publish.py --correct all` corrected every month
+  (base month included). Independent check of the rates against official tables: DE, AT, CH, NL, PL e-TOLL, Storebælt OK.
 - Zenodo DOI: he can enable the repo on zenodo.org if he wants one.
