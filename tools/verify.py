@@ -7,7 +7,8 @@ Run it in an unpacked release (or set TOLL_INDEX_ROOT to one), with ORCT_DIR poi
 of majidkabir/orct at the commit named in release.json (`orct`). For every published lane row
 (newest month only, unless --month or --all) it checks, from the release's own files:
 
-1. every dataset file in evidence/datasets/ matches its SHA-256;
+1. every dataset file in evidence/datasets/ matches its SHA-256 (each row is checked on the files
+   its datasets column names);
 2. the priced usage is the lane's frozen usage (usages/v1) moved to the valuation date: same
    objects, same km, same local time of day, the first event on the valuation date, and each
    event's dataset in force on its local date;
@@ -36,8 +37,9 @@ from tollindex.usages import select_usage  # noqa: E402
 PARTS = {"eur_" + c: c for c in COMPONENTS}
 
 
-def dataset_feed():
-    """A feed of every dataset file stored with the evidence, and the files by dataset id."""
+def stored_datasets():
+    """Every dataset file stored with the evidence: its feed entry and its document, by SHA-256.
+    A dataset id can be stored more than once (a corrected file keeps its id), so rows go by hash."""
     d = path("evidence", "datasets")
     entries, docs, problems = [], {}, []
     for n in sorted(os.listdir(d)):
@@ -52,9 +54,21 @@ def dataset_feed():
         ds = doc["dataset"]
         entries.append({"id": ds["id"], "scheme": ds["scheme"]["id"], "valid_from": ds["valid_from"],
                         "valid_to": ds.get("valid_to"), "file": n, "sha256": sha})
-        docs[ds["id"]] = doc
-    feed = Feed({"datasets": entries}, lambda f, h: docs[next(e["id"] for e in entries if e["file"] == f)])
-    return feed, docs, problems
+        docs[sha] = doc
+    return entries, docs, problems
+
+
+def row_feed(r, entries, docs):
+    """The feed and the documents by id, one file per dataset id: where a row's datasets column names
+    a file, that one, so a correction and the row it corrects are each checked on their own files."""
+    shas = set(r["datasets"].split(";"))
+    by_id = {}
+    for e in entries:  # one file per dataset id: the row's own where it names one
+        if e["id"] not in by_id or e["sha256"] in shas:
+            by_id[e["id"]] = e
+    mine = list(by_id.values())
+    by_file = {e["file"]: docs[e["sha256"]] for e in mine}
+    return Feed({"datasets": mine}, lambda f, h: by_file[f]), {e["id"]: docs[e["sha256"]] for e in mine}
 
 
 def in_force(doc, day):
@@ -132,7 +146,7 @@ def main():
     rows = series.read(open(path("series", "index.csv"), encoding="utf-8").read())
     months = sorted({r["month"] for r in rows})
     want = set(months) if a.all else {a.month or months[-1]}
-    feed, docs, problems = dataset_feed()
+    entries, stored, problems = stored_datasets()
     orct = orct_module()
     n = 0
     for r in rows:
@@ -149,6 +163,7 @@ def main():
         if not os.path.exists(ev):
             problems.append("%s %s %s: no evidence file" % (r["month"], r["lane"], r["truck"]))
             continue
+        feed, docs = row_feed(r, entries, stored)
         problems += check_row(r, ev, feed, docs, orct)
         n += 1
     for p in problems:
